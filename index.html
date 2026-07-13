@@ -1,36 +1,42 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SY26-27 AP 課程資訊</title>
-    <!-- 引入 Tailwind CSS (自動處理版面樣式) -->
+    <title>SY26-27 AP Course Information</title>
+    <meta name="description" content="Everything students and families need to know about the SY26-27 Advanced Placement (AP) program: courses offered, expectations, qualification procedures, and recommendations.">
+    <!-- Tailwind CSS (CDN, handles layout/utility classes automatically) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 FontAwesome 圖示 -->
+    <!-- FontAwesome icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#1e3a8a', // 深藍色
-                        secondary: '#3b82f6', // 亮藍色
-                        accent: '#f59e0b', // 暖黃色
-                        widgetTeal: '#06b6d4', // 懸浮視窗主題色
+                        primary: '#15452F',     // deep forest green
+                        primaryLight: '#1F5C3E',// mid green, hover states
+                        cream: '#F0E9D6',       // page background
+                        card: '#FBF8EF',        // card / panel background
+                        gold: '#E3C97C',        // heading accent, gradient text
+                        goldDark: '#C2A14D',    // badges, pills, buttons
+                        goldDeep: '#B89042',    // hover states on gold elements
                     }
                 }
             }
         }
     </script>
     <style>
-        /* 設定預設中文字體 */
-        body { font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+        /* Default font stack: Latin-first, CJK fallback */
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+        /* Serif display font for section titles, echoing the reference site's editorial feel */
+        .display-title { font-family: Georgia, 'Noto Serif TC', 'Times New Roman', serif; }
         .gradient-text {
-            background: linear-gradient(to right, #1e3a8a, #3b82f6);
+            background: linear-gradient(to right, #E3C97C, #C2A14D);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* 隱藏滾動條但保持功能 */
+        /* Hide scrollbar but keep scroll functionality */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -38,312 +44,712 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        /* Mobile nav panel */
+        #mobile-nav {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease;
+        }
+        #mobile-nav.open {
+            max-height: 520px;
+        }
+        /* Nav active tab underline */
+        .nav-link.active {
+            color: #15452F;
+            border-bottom-color: #C2A14D;
+        }
+        /* Brochure filter pill active state */
+        .filter-pill.active {
+            background-color: #15452F;
+            color: #FBF8EF;
+            border-color: #15452F;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen relative">
+<body class="bg-cream text-slate-800 antialiased min-h-screen relative">
 
-    <!-- 導覽列 -->
-    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-40">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-card/95 backdrop-blur-sm shadow-sm z-40 border-b border-goldDark/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0 flex items-center">
-                    <i class="fa-solid fa-graduation-cap text-secondary text-2xl mr-2"></i>
-                    <span class="font-bold text-xl text-primary tracking-wider">SY26-27 AP 課程</span>
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <i class="fa-solid fa-graduation-cap text-primary text-2xl"></i>
+                    <div class="leading-tight">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-cream bg-goldDark rounded-full px-2.5 py-0.5 mr-1 align-middle">SY26-27</span>
+                        <span class="font-bold text-base text-primary tracking-wide align-middle">AP Course Information</span>
+                    </div>
                 </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="text-gray-600 hover:text-secondary transition-colors font-medium">首頁</a>
-                    <a href="#about" class="text-gray-600 hover:text-secondary transition-colors font-medium">關於課程</a>
-                    <a href="#ppt-section" class="text-gray-600 hover:text-secondary transition-colors font-medium">課程簡報</a>
-                    <a href="#courses" class="text-gray-600 hover:text-secondary transition-colors font-medium">課程總覽</a>
-                    <a href="#contact" class="text-gray-600 hover:text-secondary transition-colors font-medium">聯絡我們</a>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="nav-link active text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">Home</a>
+                    <a href="#about" class="nav-link text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">About</a>
+                    <a href="#brochure" class="nav-link text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">Brochure</a>
+                    <a href="#introductions" class="nav-link text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">Introductions</a>
+                    <a href="#expectations" class="nav-link text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">Expectations</a>
+                    <a href="#qualification-procedures" class="nav-link text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">Qualification Procedures</a>
+                    <a href="#recommendations" class="nav-link text-primary/70 hover:text-primary transition-colors font-semibold text-xs uppercase tracking-wide px-3 py-2 border-b-2 border-transparent">Recommendations</a>
                 </div>
-                <!-- 手機版選單按鈕 (示意) -->
-                <div class="md:hidden flex items-center">
-                    <button class="text-gray-600 hover:text-primary">
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-nav-toggle" class="text-primary hover:text-primaryLight" aria-label="Toggle navigation" aria-expanded="false">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
+        <!-- Mobile nav panel -->
+        <div id="mobile-nav" class="lg:hidden bg-card border-t border-goldDark/10">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">About</a>
+                <a href="#brochure" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Brochure</a>
+                <a href="#introductions" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Introductions</a>
+                <a href="#expectations" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Expectations</a>
+                <a href="#qualification-procedures" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Qualification Procedures</a>
+                <a href="#recommendations" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Recommendations</a>
+            </div>
+        </div>
     </nav>
 
-    <!-- 頂部英雄區塊 (Hero Section) -->
-    <section id="home" class="pt-28 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-blue-50 via-white to-blue-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
-                迎接挑戰，<span class="gradient-text">成就未來</span>
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-24 lg:pt-40 lg:pb-32 bg-primary text-cream overflow-hidden">
+        <!-- Decorative circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primaryLight/40 blur-sm"></div>
+        <div class="absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-goldDark/10 blur-sm"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block uppercase tracking-[0.2em] text-xs font-bold text-gold mb-6">2026 &mdash; 2027</span>
+            <h1 class="display-title text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+                Explore <span class="gradient-text">AP Courses</span>
             </h1>
-            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10">
-                歡迎來到 SY26-27 學年度 Advanced Placement (AP) 課程資訊專區。我們提供多元的進階課程，協助學生在高中階段提前體驗大學學術要求，並為未來升學做好準備。
+            <p class="display-title italic mt-4 text-lg md:text-xl text-cream/80 max-w-3xl mx-auto mb-10">
+                Welcome to the SY26-27 Advanced Placement (AP) Course Information hub &mdash; informed choices for your AP journey.
             </p>
-            <div class="flex justify-center gap-4">
-                <a href="#about" class="px-8 py-3 bg-primary text-white font-medium rounded-full hover:bg-blue-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                    了解更多
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="#brochure" class="px-8 py-3 bg-goldDark text-primary font-bold rounded-full hover:bg-goldDeep transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Get Started!
                 </a>
-                <a href="#ppt-section" class="px-8 py-3 bg-white text-primary border border-primary font-medium rounded-full hover:bg-blue-50 transition-all">
-                    線上看 PPT
+                <a href="#about" class="px-8 py-3 bg-transparent text-cream border border-cream/40 font-medium rounded-full hover:bg-cream/10 transition-all">
+                    Learn More
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 關於課程區塊 (原網址的 #about) -->
-    <section id="about" class="py-20 bg-white">
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-card">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">01</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">About the AP Program</h2>
+                    <p class="italic text-goldDeep text-sm mt-1">Curriculum Research Office &middot; International Program Department</p>
+                </div>
+            </div>
             <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
                 <div class="mb-10 lg:mb-0">
-                    <h2 class="text-3xl font-bold text-primary mb-6">關於 AP 課程 (About AP)</h2>
-                    <div class="w-20 h-1 bg-accent mb-8 rounded-full"></div>
-                    <p class="text-gray-600 mb-6 leading-relaxed">
-                        美國大學先修課程 (Advanced Placement, 簡稱 AP) 是由美國大學理事會 (College Board) 贊助和授權的高中先修性大學課程。透過這些課程，學生可以在高中時期就接觸大學程度的學術內容。
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        <!-- EDIT ME --> The Advanced Placement (AP) Program is a set of college-level courses and
+                        exams sponsored and administered by the College Board. Through AP, students can engage with
+                        university-level academic content while still in high school.
                     </p>
-                    <p class="text-gray-600 mb-6 leading-relaxed">
-                        在 SY26-27 學年度，我們致力於提供最優質的 AP 學習環境。選修 AP 課程不僅能在大學申請時展現學生的學術熱忱與能力，若在 AP 考試中取得優異成績，更有機會折抵大學學分，節省未來的學費與時間。
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        <!-- EDIT ME --> In SY26-27, the Curriculum Research Office is committed to providing the
+                        best possible AP learning environment. Taking AP courses not only strengthens a student's
+                        college application, but a strong AP Exam score may also earn college credit — saving both
+                        time and tuition down the road.
                     </p>
                     <ul class="space-y-4">
                         <li class="flex items-start">
-                            <i class="fa-solid fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-gray-700">提升大學申請競爭力</span>
+                            <i class="fa-solid fa-check-circle text-goldDark mt-1 mr-3"></i>
+                            <span class="text-slate-700">Strengthens college applications</span>
                         </li>
                         <li class="flex items-start">
-                            <i class="fa-solid fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-gray-700">培養獨立思考與深度分析能力</span>
+                            <i class="fa-solid fa-check-circle text-goldDark mt-1 mr-3"></i>
+                            <span class="text-slate-700">Builds independent thinking and analytical skills</span>
                         </li>
                         <li class="flex items-start">
-                            <i class="fa-solid fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-gray-700">有機會提早取得大學學分</span>
+                            <i class="fa-solid fa-check-circle text-goldDark mt-1 mr-3"></i>
+                            <span class="text-slate-700">May earn college credit ahead of time</span>
                         </li>
                     </ul>
                 </div>
                 <div class="relative">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-200 to-blue-50 rounded-2xl transform rotate-3 scale-105 -z-10"></div>
-                    <!-- 💡 圖片插入方法說明 💡
-                         您可以將 src 替換為任何圖片網址，例如上傳到 GitHub 的圖片路徑 "images/about.png" -->
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="學生學習意象圖" class="rounded-2xl shadow-xl object-cover h-96 w-full">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-goldDark/10 rounded-2xl transform rotate-3 scale-105 -z-10"></div>
+                    <!-- To use your own photo, replace src with an image path, e.g. "images/about.jpg" -->
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Students studying together" class="rounded-2xl shadow-xl object-cover h-96 w-full">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 💡 新增：課程簡報區塊 (PPT Section) 💡 -->
-    <section id="ppt-section" class="py-20 bg-gradient-to-b from-white to-slate-50">
+    <!-- Brochure Section -->
+    <section id="brochure" class="py-20 bg-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-primary mb-4">課程說明會簡報 (PPT Presentation)</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">您可以在下方直接線上翻閱簡報投影片，或點擊按鈕下載完整檔案。</p>
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">02</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">AP Course Brochure</h2>
+                    <p class="italic text-goldDeep text-sm mt-1"><!-- EDIT ME --> Browse the full course list, grouped by subject area</p>
+                </div>
             </div>
 
-            <div class="max-w-4xl mx-auto bg-white p-4 rounded-2xl shadow-md border border-gray-100">
-                <!-- 簡報嵌入框 -->
-                <div class="relative aspect-video w-full bg-slate-100 rounded-xl overflow-hidden flex flex-col items-center justify-center">
-                    <!-- 這是預留給 PPT 嵌入的 iframe 容器。
-                         如果使用 Google Slides，可以替換下方的 iframe 程式碼。 -->
+            <!-- Filter pills -->
+            <div class="flex flex-wrap gap-2 mb-12">
+                <button class="filter-pill active px-4 py-2 rounded-full text-sm font-medium border border-primary transition-colors" data-filter="all">All Courses</button>
+                <button class="filter-pill px-4 py-2 rounded-full text-sm font-medium border border-slate-300 bg-card text-slate-600 hover:border-primary transition-colors" data-filter="math">Math &amp; Computer Science</button>
+                <button class="filter-pill px-4 py-2 rounded-full text-sm font-medium border border-slate-300 bg-card text-slate-600 hover:border-primary transition-colors" data-filter="science">Sciences</button>
+                <button class="filter-pill px-4 py-2 rounded-full text-sm font-medium border border-slate-300 bg-card text-slate-600 hover:border-primary transition-colors" data-filter="english">English</button>
+                <button class="filter-pill px-4 py-2 rounded-full text-sm font-medium border border-slate-300 bg-card text-slate-600 hover:border-primary transition-colors" data-filter="social">Social Studies</button>
+                <button class="filter-pill px-4 py-2 rounded-full text-sm font-medium border border-slate-300 bg-card text-slate-600 hover:border-primary transition-colors" data-filter="arts">Languages &amp; Arts</button>
+            </div>
+
+            <!-- Info session slides -->
+            <div class="max-w-4xl mx-auto bg-card p-4 rounded-2xl shadow-md border border-goldDark/15 mb-16">
+                <div class="relative aspect-video w-full bg-cream rounded-xl overflow-hidden flex flex-col items-center justify-center">
                     <div id="ppt-placeholder" class="text-center px-6">
-                        <i class="fa-regular fa-file-powerpoint text-6xl text-red-500 mb-4 animate-bounce"></i>
-                        <h4 class="text-lg font-bold text-gray-800 mb-2">AP 說明會簡報投影片</h4>
-                        <p class="text-sm text-gray-500 max-w-md mx-auto mb-6">
-                            （此處可嵌入 Google Slides 或 Microsoft OneDrive 簡報，讓使用者不需下載即可線上滑動閱讀！）
+                        <i class="fa-regular fa-file-powerpoint text-6xl text-primary/70 mb-4"></i>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">AP Info Session Slides</h4>
+                        <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">
+                            <!-- EDIT ME --> Embed your Google Slides or Microsoft OneDrive presentation here so
+                            visitors can flip through it online without downloading.
                         </p>
                         <div class="flex justify-center gap-4">
-                            <!-- 下載按鈕範例 -->
-                            <a href="#" class="px-6 py-2.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors inline-flex items-center">
-                                <i class="fa-solid fa-download mr-2"></i> 下載 PPT 簡報檔
+                            <a href="#" class="px-6 py-2.5 bg-goldDark text-primary rounded-lg text-sm font-bold hover:bg-goldDeep transition-colors inline-flex items-center">
+                                <i class="fa-solid fa-download mr-2"></i> Download the Slides
                             </a>
                         </div>
                     </div>
-
-                    <!-- 💡 實際嵌入 Google 簡報方法（若有需要，可取消下方註解並替換連結）：
-                    <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vXXX/embed?start=false&loop=false&delayms=3000" frameborder="0" width="100%" height="100%" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+                    <!-- To embed a real Google Slides deck, uncomment and replace the link below:
+                    <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vXXX/embed?start=false&loop=false&delayms=3000" frameborder="0" width="100%" height="100%" allowfullscreen="true"></iframe>
                     -->
                 </div>
             </div>
+
+            <!-- Course grid (filterable) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="course-grid">
+
+                <!-- Math & Computer Science -->
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-violet-400" data-category="math">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-violet-600">Math</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Calculus AB/BC</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Explore limits, derivatives, and integrals — ideal for students planning to apply to STEM or business programs.</p>
+                </div>
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-violet-400" data-category="math">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-violet-600">Math</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Statistics</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Covers data collection, probability, and statistical inference through real-world examples.</p>
+                </div>
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-violet-400" data-category="math">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-violet-600">Computer Science</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Computer Science A</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Object-oriented programming in Java, building logical thinking and problem-solving skills.</p>
+                </div>
+
+                <!-- Sciences -->
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-sky-400" data-category="science">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-sky-600">Science</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Biology</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Covers cellular processes, genetics, evolution, and ecology with an emphasis on lab investigation.</p>
+                </div>
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-sky-400" data-category="science">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-sky-600">Science</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Chemistry</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Deepens understanding of chemical reactions, bonding, and lab technique.</p>
+                </div>
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-sky-400" data-category="science">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-sky-600">Science</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Physics 1</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Covers mechanics, waves and sound, and basic electricity, with a focus on conceptual understanding and lab investigation.</p>
+                </div>
+
+                <!-- English -->
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-amber-400" data-category="english">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-amber-600">English</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP English Language &amp; Composition</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Develops rhetorical analysis and argumentative writing skills through nonfiction texts.</p>
+                </div>
+
+                <!-- Social Studies -->
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-indigo-400" data-category="social">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-indigo-600">Social Studies</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP World History</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Traces global historical developments and their connections across regions and eras.</p>
+                </div>
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-indigo-400" data-category="social">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-indigo-600">Social Studies</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Psychology</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Introduces the systematic study of human behavior and mental processes.</p>
+                </div>
+
+                <!-- World Languages & Arts -->
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-rose-400" data-category="arts">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-rose-600">World Languages</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Chinese Language &amp; Culture</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Builds advanced reading, writing, listening, and speaking proficiency in Mandarin Chinese.</p>
+                </div>
+                <div class="course-card bg-card rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border-l-4 border-rose-400" data-category="arts">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-rose-600">Arts</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">AP Studio Art</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Students build a portfolio demonstrating skill, concept development, and breadth across media.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto mt-14 bg-goldDark/10 border border-goldDark/30 border-l-4 border-l-goldDark rounded-lg p-5 text-sm text-goldDeep">
+                <strong>Note:</strong> <!-- EDIT ME --> Course availability may vary each year based on enrollment and staffing. Please confirm the final list with the Curriculum Research Office before registration.
+            </div>
         </div>
     </section>
 
-    <!-- 課程總覽區塊 -->
-    <section id="courses" class="py-20 bg-slate-50">
+    <!-- Introductions Section -->
+    <section id="introductions" class="py-20 bg-card">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-primary mb-4">SY26-27 開設課程</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">請查看以下我們將於下個學年度提供的 AP 課程列表。點擊以了解先修條件與課程綱要。</p>
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">03</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">Introductions</h2>
+                    <p class="italic text-goldDeep text-sm mt-1"><!-- EDIT ME --> What AP is, and how it fits into a student's path here</p>
+                </div>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 課程卡片 1 -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8 border border-gray-100 group">
-                    <div class="w-12 h-12 bg-blue-100 text-secondary rounded-lg flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-calculator"></i>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-cream rounded-xl p-8 border border-goldDark/10">
+                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-graduation-cap"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">AP 微積分 AB/BC</h3>
-                    <p class="text-gray-600 mb-4 text-sm">探索極限、導數、積分等核心數學概念，適合未來計畫申請理工或商管科系的學生。</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Academic Challenge</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> AP courses are designed to be as rigorous as introductory college courses, pushing students to think critically and work independently.</p>
                 </div>
-                <!-- 課程卡片 2 -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8 border border-gray-100 group">
-                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-atom"></i>
+                <div class="bg-cream rounded-xl p-8 border border-goldDark/10">
+                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-award"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">AP 物理 1</h3>
-                    <p class="text-gray-600 mb-4 text-sm">涵蓋力學、波與聲音、基礎電學。著重於概念理解與實驗探究能力。</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">College Credit</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> A qualifying AP Exam score may earn students credit or placement at participating colleges and universities.</p>
                 </div>
-                <!-- 課程卡片 3 -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8 border border-gray-100 group">
-                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-laptop-code"></i>
+                <div class="bg-cream rounded-xl p-8 border border-goldDark/10">
+                    <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-lightbulb"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">AP 電腦科學 A</h3>
-                    <p class="text-gray-600 mb-4 text-sm">使用 Java 語言進行物件導向程式設計，培養邏輯思維與解決問題的能力。</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Skill Building</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Beyond content knowledge, AP courses build the research, writing, and time-management skills students need for college.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-cream rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Who Should Consider AP?</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Students who have shown strong performance in a subject area and are ready for a heavier, faster-paced workload.</p>
+                </div>
+                <div class="bg-cream rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">How Many AP Courses?</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Guidance on a reasonable course load per year, balancing rigor with wellbeing.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 底部資訊 -->
-    <footer id="contact" class="bg-slate-900 text-white py-12">
+    <!-- Expectations Section -->
+    <section id="expectations" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">04</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">Expectations</h2>
+                    <p class="italic text-goldDeep text-sm mt-1"><!-- EDIT ME --> What to expect once enrolled in an AP course</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wide text-goldDeep bg-goldDark/10 px-3 py-1 rounded-full mb-4">Time</span>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Homework &amp; Study Time</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> AP courses typically require more independent reading, homework, and study time than standard courses.</p>
+                </div>
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wide text-goldDeep bg-goldDark/10 px-3 py-1 rounded-full mb-4">Pace</span>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Faster Pace</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Content moves at a faster pace to cover a full college-level syllabus within the school year.</p>
+                </div>
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wide text-goldDeep bg-goldDark/10 px-3 py-1 rounded-full mb-4">Skills</span>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Self-Directed Learning</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Students are expected to take greater ownership of their learning, including independent review and exam preparation.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-card rounded-xl border border-goldDark/10 shadow-sm overflow-hidden mb-10">
+                <div class="px-6 py-4 bg-primary text-cream font-bold">Sitting for the AP Exam</div>
+                <table class="w-full text-sm">
+                    <tbody>
+                        <tr class="border-b border-goldDark/10">
+                            <td class="px-6 py-3 font-medium text-slate-700 w-1/2">Exam Window</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> Early&ndash;mid May</td>
+                        </tr>
+                        <tr class="border-b border-goldDark/10">
+                            <td class="px-6 py-3 font-medium text-slate-700">Registration Deadline</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> TBD</td>
+                        </tr>
+                        <tr class="border-b border-goldDark/10">
+                            <td class="px-6 py-3 font-medium text-slate-700">Exam Fee</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> TBD</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3 font-medium text-slate-700">Score Release</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> July</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-goldDark/10 border border-goldDark/30 border-l-4 border-l-goldDark rounded-lg p-5 text-sm text-goldDeep">
+                <strong>Reminder:</strong> <!-- EDIT ME --> Dropping an AP course after the add/drop deadline may affect a student's transcript. Please discuss any concerns with the Curriculum Research Office as early as possible.
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualification Procedures Section -->
+    <section id="qualification-procedures" class="py-20 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">05</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">Qualification Procedures</h2>
+                    <p class="italic text-goldDeep text-sm mt-1"><!-- EDIT ME --> Steps required to qualify for and enroll in an AP course</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6 mb-14">
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">1</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Check Prerequisites</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Confirm that any required prerequisite course(s) have been completed with the minimum grade required for the AP course.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">2</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Meet the Academic Threshold</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Students should meet the minimum GPA / subject grade threshold set by the Curriculum Research Office for the specific AP course.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">3</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Obtain a Teacher Recommendation</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Request a recommendation from a current or previous subject teacher. See <a href="#recommendations" class="text-goldDeep font-medium hover:underline">Recommendations</a> for details.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">4</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Submit the Application Form</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Complete and submit the AP course application form by the deadline set by the International Program Department.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">5</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Review by the Curriculum Research Office</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Applications are reviewed against course capacity, prerequisites, and recommendation strength.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">6</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Confirmation &amp; Enrollment</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Approved students receive confirmation and are enrolled in the course for the upcoming school year.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-cream rounded-xl border border-goldDark/10 overflow-hidden mb-10">
+                <div class="px-6 py-4 bg-primary text-cream font-bold">Key Dates</div>
+                <table class="w-full text-sm">
+                    <tbody>
+                        <tr class="border-b border-goldDark/10">
+                            <td class="px-6 py-3 font-medium text-slate-700 w-1/2">Application Window Opens</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> TBD</td>
+                        </tr>
+                        <tr class="border-b border-goldDark/10">
+                            <td class="px-6 py-3 font-medium text-slate-700">Recommendation Deadline</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> TBD</td>
+                        </tr>
+                        <tr class="border-b border-goldDark/10">
+                            <td class="px-6 py-3 font-medium text-slate-700">Application Deadline</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> TBD</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-3 font-medium text-slate-700">Enrollment Confirmation</td>
+                            <td class="px-6 py-3 text-slate-600"><!-- EDIT ME --> TBD</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-goldDark/10 border border-goldDark/30 border-l-4 border-l-goldDark rounded-lg p-5 text-sm text-goldDeep">
+                <strong>Questions?</strong> <!-- EDIT ME --> Contact the International Program Department at
+                <a href="mailto:siahuang@kcislk.ntpc.edu.tw" class="font-bold hover:underline">siahuang@kcislk.ntpc.edu.tw</a>
+                for help with any step of the qualification process.
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section id="recommendations" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">06</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">Recommendations</h2>
+                    <p class="italic text-goldDeep text-sm mt-1"><!-- EDIT ME --> Guidelines for requesting a teacher recommendation</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Subject Teacher</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> The current or most recent teacher of the subject related to the AP course being requested.</p>
+                </div>
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Homeroom / Advisor</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> In some cases, a homeroom teacher or academic advisor familiar with the student's overall performance may also provide input.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full mb-4">Academic</span>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Subject Performance</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> An honest assessment of the student's grades, participation, and grasp of the subject matter.</p>
+                </div>
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full mb-4">Readiness</span>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Readiness for AP</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Whether the student demonstrates the study habits and maturity needed for college-level work.</p>
+                </div>
+                <div class="bg-card rounded-xl p-8 border border-goldDark/10 shadow-sm">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wide text-primary bg-primary/10 px-3 py-1 rounded-full mb-4">Character</span>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Work Ethic</h3>
+                    <p class="text-slate-600 text-sm"><!-- EDIT ME --> Observations about the student's persistence, curiosity, and classroom conduct.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6 mb-10">
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">1</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Ask Early</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Approach the teacher at least a few weeks before the application deadline.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">2</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Provide Context</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> Share the AP course you're applying for and why you're interested in it.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-cream font-bold flex items-center justify-center">3</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Submit the Recommendation Form</h3>
+                        <p class="text-slate-600 text-sm"><!-- EDIT ME --> The teacher completes the official recommendation form and submits it directly to the Curriculum Research Office.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-goldDark/10 border border-goldDark/30 border-l-4 border-l-goldDark rounded-lg p-5 text-sm text-goldDeep">
+                <strong>Deadline:</strong> <!-- EDIT ME --> Recommendation forms must be submitted by the date listed on the <a href="#qualification-procedures" class="font-bold hover:underline">Qualification Procedures</a> timeline.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-primary text-cream py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-                <h3 class="text-2xl font-bold mb-4 tracking-wider">SY26-27 AP 課程</h3>
-                <p class="text-gray-400 mb-4 text-sm">為每一位學生的學術卓越之路奠定基礎。</p>
+                <h3 class="display-title text-2xl font-bold mb-4 tracking-wide text-gold">SY26-27 AP Courses</h3>
+                <p class="text-cream/70 mb-4 text-sm"><!-- EDIT ME --> A resource from the Curriculum Research Office, International Program Department — building the foundation for every student's path to academic excellence.</p>
             </div>
             <div class="md:text-right">
-                <h4 class="text-lg font-semibold mb-4">聯絡資訊</h4>
-                <p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-envelope mr-2"></i> ap-coordinator@yourschool.edu</p>
-                <p class="text-gray-400 text-sm"><i class="fa-solid fa-phone mr-2"></i> (02) 1234-5678</p>
+                <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                <p class="text-cream/70 text-sm mb-2"><i class="fa-solid fa-envelope mr-2"></i> siahuang@kcislk.ntpc.edu.tw</p>
+                <p class="text-cream/70 text-sm"><i class="fa-solid fa-phone mr-2"></i> <!-- EDIT ME --> (02) 1234-5678</p>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-700 text-center text-gray-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-cream/15 text-center text-cream/50 text-sm">
             &copy; 2026 SY26-27 AP Course Information. All rights reserved.
         </div>
     </footer>
 
     <!-- ==========================================
-         💡 懸浮智能導覽視窗 (Floating Widget) - 完美復刻
+         Floating Support Widget
          ========================================== -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        
-        <!-- 懸浮視窗主體 (預設為隱藏 'hidden') -->
-        <div id="floating-widget" class="hidden w-[360px] max-w-[calc(100vw-2rem)] h-[580px] bg-slate-50 rounded-3xl shadow-2xl overflow-hidden flex flex-col mb-4 transition-all duration-300 transform translate-y-4 opacity-0 border border-slate-100">
-            
-            <!-- 視窗頭部：漸層與成員頭像 -->
-            <div class="bg-gradient-to-r from-cyan-500 to-teal-500 p-6 text-white relative">
-                <button onclick="toggleWidget()" class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors">
+
+        <!-- Widget body (hidden by default) -->
+        <div id="floating-widget" class="hidden w-[360px] max-w-[calc(100vw-2rem)] h-[580px] bg-cream rounded-3xl shadow-2xl overflow-hidden flex flex-col mb-4 transition-all duration-300 transform translate-y-4 opacity-0 border border-goldDark/20">
+
+            <!-- Header with gradient and avatars -->
+            <div class="bg-gradient-to-r from-primary to-primaryLight p-6 text-cream relative">
+                <button onclick="toggleWidget()" class="absolute top-4 right-4 text-cream/80 hover:text-cream transition-colors" aria-label="Close">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
-                
-                <!-- 頭像群組 -->
+
                 <div class="flex space-x-2 mb-4">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&fit=crop&q=80" alt="客服成員 1" class="w-8 h-8 rounded-full border-2 border-white/50 object-cover">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&fit=crop&q=80" alt="客服成員 2" class="w-8 h-8 rounded-full border-2 border-white/50 object-cover">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&fit=crop&q=80" alt="客服成員 3" class="w-8 h-8 rounded-full border-2 border-white/50 object-cover">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&fit=crop&q=80" alt="Support team member" class="w-8 h-8 rounded-full border-2 border-cream/50 object-cover">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&fit=crop&q=80" alt="Support team member" class="w-8 h-8 rounded-full border-2 border-cream/50 object-cover">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&fit=crop&q=80" alt="Support team member" class="w-8 h-8 rounded-full border-2 border-cream/50 object-cover">
                 </div>
 
                 <h3 class="text-2xl font-bold tracking-wide">Hi IPD 👋</h3>
-                <p class="text-white/90 text-lg font-medium mt-1">我們能幫上什麼忙？</p>
+                <p class="text-cream/90 text-lg font-medium mt-1">How can we help?</p>
             </div>
 
-            <!-- 視窗內容區域 (可捲動) -->
+            <!-- Scrollable content area -->
             <div id="widget-main-content" class="flex-1 p-4 overflow-y-auto space-y-4 no-scrollbar">
-                
-                <!-- 發送訊息按鈕 -->
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex justify-between items-center cursor-pointer hover:border-teal-200 transition-colors" onclick="switchWidgetTab('messages')">
-                    <span class="text-gray-700 font-medium">發送訊息給我們</span>
-                    <i class="fa-solid fa-paper-plane text-teal-500"></i>
+
+                <div class="bg-card rounded-2xl p-4 shadow-sm border border-goldDark/10 flex justify-between items-center cursor-pointer hover:border-goldDark/40 transition-colors" onclick="switchWidgetTab('messages')">
+                    <span class="text-slate-700 font-medium">Send us a message</span>
+                    <i class="fa-solid fa-paper-plane text-goldDark"></i>
                 </div>
 
-                <!-- 搜尋框 -->
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+                <div class="bg-card rounded-2xl p-4 shadow-sm border border-goldDark/10">
                     <div class="relative">
-                        <input type="text" placeholder="搜尋常見問題與指南..." class="w-full bg-slate-100 text-sm text-gray-700 pl-10 pr-4 py-2.5 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <i class="fa-solid fa-magnifying-glass text-gray-400 absolute left-3.5 top-3.5"></i>
+                        <input type="text" placeholder="Search FAQs and guides..." class="w-full bg-cream text-sm text-slate-700 pl-10 pr-4 py-2.5 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-goldDark">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-3.5"></i>
                     </div>
                 </div>
 
-                <!-- 導覽連結清單 -->
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-1">
-                    <div class="text-xs font-bold text-gray-400 mb-2 px-1">快速導覽連結</div>
-                    
-                    <a href="#about" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-sm text-gray-700 font-medium">
-                        <span>關於 AP 課程簡介</span>
-                        <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                <div class="bg-card rounded-2xl p-4 shadow-sm border border-goldDark/10 space-y-1">
+                    <div class="text-xs font-bold text-slate-400 mb-2 px-1">Quick Links</div>
+
+                    <a href="#about" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-cream transition-colors text-sm text-slate-700 font-medium">
+                        <span>About the AP Program</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </a>
-                    <a href="#ppt-section" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-sm text-gray-700 font-medium">
-                        <span>線上瀏覽說明會簡報</span>
-                        <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                    <a href="#brochure" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-cream transition-colors text-sm text-slate-700 font-medium">
+                        <span>Browse the Course Brochure</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </a>
-                    <a href="#courses" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-sm text-gray-700 font-medium">
-                        <span>查看開設的學門學科</span>
-                        <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                    <a href="#qualification-procedures" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-cream transition-colors text-sm text-slate-700 font-medium">
+                        <span>Qualification Procedures</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </a>
-                    <a href="#contact" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-slate-50 transition-colors text-sm text-gray-700 font-medium">
-                        <span>學校 AP 協調員聯絡管道</span>
-                        <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+                    <a href="#contact" onclick="toggleWidget()" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-cream transition-colors text-sm text-slate-700 font-medium">
+                        <span>Contact the AP Coordinator</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </a>
                 </div>
 
-                <!-- 線上資源連結 -->
-                <a href="https://apstudents.collegeboard.org/" target="_blank" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex justify-between items-center hover:bg-slate-50 transition-colors">
+                <a href="https://apstudents.collegeboard.org/" target="_blank" rel="noopener" class="bg-card rounded-2xl p-4 shadow-sm border border-goldDark/10 flex justify-between items-center hover:bg-cream transition-colors">
                     <div class="flex items-center">
-                        <i class="fa-solid fa-globe text-teal-500 text-lg mr-3"></i>
+                        <i class="fa-solid fa-globe text-goldDark text-lg mr-3"></i>
                         <div>
-                            <span class="text-sm font-bold text-gray-800 block">College Board 官網</span>
-                            <span class="text-xs text-gray-400">AP 考試官方報名與查詢</span>
+                            <span class="text-sm font-bold text-slate-800 block">College Board Website</span>
+                            <span class="text-xs text-slate-400">Official AP registration and score access</span>
                         </div>
                     </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 text-sm"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-300 text-sm"></i>
                 </a>
             </div>
 
-            <!-- 💡 新增：訊息發送面板 (內部切換) -->
+            <!-- Message panel (inner tab) -->
             <div id="widget-messages-content" class="hidden flex-1 p-4 overflow-y-auto flex flex-col justify-between no-scrollbar">
                 <div class="space-y-4">
-                    <button onclick="switchWidgetTab('home')" class="text-xs text-teal-600 hover:text-teal-700 font-bold flex items-center mb-2">
-                        <i class="fa-solid fa-arrow-left mr-1"></i> 返回首頁
+                    <button onclick="switchWidgetTab('home')" class="text-xs text-goldDeep hover:text-primary font-bold flex items-center mb-2">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Home
                     </button>
-                    <div class="bg-teal-50 text-teal-800 text-xs p-3 rounded-xl border border-teal-100">
-                        💌 歡迎留下您的問題，我們通常會在 24 小時內回覆。
+                    <div class="bg-goldDark/10 text-goldDeep text-xs p-3 rounded-xl border border-goldDark/20">
+                        💌 Leave your question below and we'll usually reply within 24 hours.
                     </div>
-                    <textarea placeholder="請輸入您想詢問的 AP 課程問題..." rows="4" class="w-full text-sm p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"></textarea>
+                    <textarea placeholder="Type your AP course question here..." rows="4" class="w-full text-sm p-3 border border-goldDark/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-goldDark focus:border-transparent"></textarea>
                 </div>
-                <button onclick="submitMessageMock()" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white rounded-xl font-medium text-sm transition-colors mt-4 shadow-md">
-                    送出留言
+                <button onclick="submitMessageMock()" class="w-full py-3 bg-goldDark hover:bg-goldDeep text-primary rounded-xl font-bold text-sm transition-colors mt-4 shadow-md">
+                    Send Message
                 </button>
             </div>
 
-            <!-- 底部頁籤選單 (Footer Tabs) -->
-            <div class="bg-white border-t border-slate-100 py-2.5 px-4 flex justify-around text-center text-xs font-semibold text-gray-400">
-                <button onclick="switchWidgetTab('home')" id="tab-home" class="text-teal-500 flex flex-col items-center space-y-1">
+            <!-- Footer tabs -->
+            <div class="bg-card border-t border-goldDark/10 py-2.5 px-4 flex justify-around text-center text-xs font-semibold text-slate-400">
+                <button onclick="switchWidgetTab('home')" id="tab-home" class="text-goldDeep flex flex-col items-center space-y-1">
                     <i class="fa-solid fa-house text-lg"></i>
-                    <span>首頁</span>
+                    <span>Home</span>
                 </button>
-                <button onclick="switchWidgetTab('messages')" id="tab-messages" class="hover:text-teal-500 transition-colors flex flex-col items-center space-y-1">
+                <button onclick="switchWidgetTab('messages')" id="tab-messages" class="hover:text-goldDeep transition-colors flex flex-col items-center space-y-1">
                     <i class="fa-solid fa-message text-lg"></i>
-                    <span>訊息</span>
+                    <span>Messages</span>
                 </button>
-                <button onclick="switchWidgetTab('tickets')" id="tab-tickets" class="hover:text-teal-500 transition-colors flex flex-col items-center space-y-1">
+                <button onclick="switchWidgetTab('tickets')" id="tab-tickets" class="hover:text-goldDeep transition-colors flex flex-col items-center space-y-1">
                     <i class="fa-solid fa-ticket text-lg"></i>
-                    <span>工單</span>
+                    <span>Tickets</span>
                 </button>
             </div>
         </div>
 
-        <!-- 懸浮視窗啟動鈕 (圓形按鈕) -->
-        <button id="widget-trigger" onclick="toggleWidget()" class="w-14 h-14 bg-gradient-to-tr from-cyan-500 to-teal-500 rounded-full shadow-lg flex items-center justify-center text-white text-2xl hover:scale-110 active:scale-95 transition-all duration-300">
-            <!-- 未開啟時顯示問號/對話框 -->
+        <!-- Widget trigger button -->
+        <button id="widget-trigger" onclick="toggleWidget()" class="w-14 h-14 bg-gradient-to-tr from-goldDark to-goldDeep rounded-full shadow-lg flex items-center justify-center text-primary text-2xl hover:scale-110 active:scale-95 transition-all duration-300" aria-label="Open support widget">
             <i id="icon-open" class="fa-solid fa-comments"></i>
-            <!-- 已開啟時顯示往下箭頭 -->
             <i id="icon-close" class="fa-solid fa-chevron-down hidden"></i>
         </button>
     </div>
 
-    <!-- 控制懸浮視窗的 JavaScript -->
+    <!-- Scripts -->
     <script>
+        // Mobile nav toggle
+        const mobileToggle = document.getElementById('mobile-nav-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+            const expanded = mobileNav.classList.contains('open');
+            mobileToggle.setAttribute('aria-expanded', expanded);
+        });
+        // Close mobile nav after tapping a link
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.remove('open'));
+        });
+
+        // Highlight active nav link based on scroll position
+        const sections = document.querySelectorAll('main, section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sectionEls = document.querySelectorAll('section[id]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                    });
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sectionEls.forEach(sec => observer.observe(sec));
+
+        // Brochure filter pills
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const courseCards = document.querySelectorAll('.course-card');
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => {
+                    p.classList.remove('active');
+                    p.classList.add('border-slate-300', 'bg-card', 'text-slate-600');
+                });
+                pill.classList.add('active');
+                pill.classList.remove('border-slate-300', 'bg-card', 'text-slate-600');
+
+                const filter = pill.getAttribute('data-filter');
+                courseCards.forEach(card => {
+                    const show = filter === 'all' || card.getAttribute('data-category') === filter;
+                    card.style.display = show ? '' : 'none';
+                });
+            });
+        });
+
         const widget = document.getElementById('floating-widget');
         const iconOpen = document.getElementById('icon-open');
         const iconClose = document.getElementById('icon-close');
-        
-        // 切換視窗開關
+
         function toggleWidget() {
             if (widget.classList.contains('hidden')) {
-                // 開啟
                 widget.classList.remove('hidden');
                 setTimeout(() => {
                     widget.classList.remove('opacity-0', 'translate-y-4');
@@ -352,7 +758,6 @@
                 iconOpen.classList.add('hidden');
                 iconClose.classList.remove('hidden');
             } else {
-                // 關閉
                 widget.classList.remove('opacity-100', 'translate-y-0');
                 widget.classList.add('opacity-0', 'translate-y-4');
                 iconClose.classList.add('hidden');
@@ -363,56 +768,47 @@
             }
         }
 
-        // 切換視窗內部的頁籤 (Home / Messages / Tickets)
         function switchWidgetTab(tabName) {
             const homeContent = document.getElementById('widget-main-content');
             const messagesContent = document.getElementById('widget-messages-content');
-            
+
             const tabHome = document.getElementById('tab-home');
             const tabMessages = document.getElementById('tab-messages');
             const tabTickets = document.getElementById('tab-tickets');
 
-            // 重設所有頁籤顏色
             [tabHome, tabMessages, tabTickets].forEach(tab => {
-                tab.classList.remove('text-teal-500');
-                tab.classList.add('text-gray-400');
+                tab.classList.remove('text-goldDeep');
+                tab.classList.add('text-slate-400');
             });
 
-            // 隱藏所有內容
             homeContent.classList.add('hidden');
             messagesContent.classList.add('hidden');
 
             if (tabName === 'home') {
                 homeContent.classList.remove('hidden');
-                tabHome.classList.add('text-teal-500');
+                tabHome.classList.add('text-goldDeep');
             } else if (tabName === 'messages') {
                 messagesContent.classList.remove('hidden');
-                tabMessages.classList.add('text-teal-500');
+                tabMessages.classList.add('text-goldDeep');
             } else if (tabName === 'tickets') {
-                // 這裡展示可以做客製化提示
                 messagesContent.classList.remove('hidden');
-                tabMessages.classList.add('text-teal-500');
+                tabMessages.classList.add('text-goldDeep');
             }
         }
 
-        // 送出留言的模擬提示
         function submitMessageMock() {
-            // 建立網頁自訂通知框 (不使用 alert)
             const notification = document.createElement('div');
-            notification.className = "fixed top-20 right-6 bg-emerald-500 text-white px-6 py-3 rounded-xl shadow-lg z-50 flex items-center transition-all duration-300 transform translate-y-[-20px] opacity-0";
-            notification.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i> 送出成功！我們將會盡快回覆您。';
+            notification.className = "fixed top-20 right-6 bg-primary text-cream px-6 py-3 rounded-xl shadow-lg z-50 flex items-center transition-all duration-300 transform translate-y-[-20px] opacity-0";
+            notification.innerHTML = '<i class="fa-solid fa-circle-check mr-2 text-gold"></i> Sent! We will get back to you soon.';
             document.body.appendChild(notification);
-            
-            // 顯示
+
             setTimeout(() => {
                 notification.classList.remove('translate-y-[-20px]', 'opacity-0');
                 notification.classList.add('translate-y-0', 'opacity-100');
             }, 10);
 
-            // 關閉視窗
             toggleWidget();
 
-            // 3秒後自動消失
             setTimeout(() => {
                 notification.classList.remove('translate-y-0', 'opacity-100');
                 notification.classList.add('translate-y-[-20px]', 'opacity-0');
