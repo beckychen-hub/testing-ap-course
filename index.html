@@ -117,6 +117,86 @@
         </div>
     </section>
 
+    <!-- Quick Links Grid -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="about.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">About</h3>
+                        <p class="text-xs text-slate-500 mt-1">AP Course Introduction</p>
+                    </div>
+                </a>
+                <a href="brochure.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Brochure</h3>
+                        <p class="text-xs text-slate-500 mt-1">Course Handbook</p>
+                    </div>
+                </a>
+                <a href="course-map.html" id="home-card-course-map" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-map"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Course Map</h3>
+                        <p class="text-xs text-slate-500 mt-1">Course Map by Grade</p>
+                    </div>
+                </a>
+                <a href="introductions.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Introductions</h3>
+                        <p class="text-xs text-slate-500 mt-1">Department Overviews</p>
+                    </div>
+                </a>
+                <a href="expectations.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Expectations</h3>
+                        <p class="text-xs text-slate-500 mt-1">What to Expect in Each Course</p>
+                    </div>
+                </a>
+                <a href="qualification.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Qualification Procedures</h3>
+                        <p class="text-xs text-slate-500 mt-1">Enrollment Requirements</p>
+                    </div>
+                </a>
+                <a href="recommendations.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-thumbs-up"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Recommendations</h3>
+                        <p class="text-xs text-slate-500 mt-1">College Recommendations</p>
+                    </div>
+                </a>
+                <a href="resources.html" class="bg-card rounded-2xl border border-goldDark/15 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 p-6 flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-xl bg-primary text-cream flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-toolbox"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">Resources</h3>
+                        <p class="text-xs text-slate-500 mt-1">Helpful Links</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer / Contact -->
     <footer class="bg-primary text-cream py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -163,7 +243,7 @@
             var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
 
             if (now < from || now > until) {
-                ['nav-course-map', 'nav-course-map-mobile'].forEach(function (id) {
+                ['nav-course-map', 'nav-course-map-mobile', 'home-card-course-map'].forEach(function (id) {
                     var el = document.getElementById(id);
                     if (el) el.remove();
                 });
