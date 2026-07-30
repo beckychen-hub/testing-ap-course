@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Map | SY26-27 AP Course Information</title>
+    <meta name="description" content="SY26-27 AP Course Map — which AP courses open up, by department and grade level.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"
+          integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#15452F',
+                        primaryLight: '#1F5C3E',
+                        cream: '#F0E9D6',
+                        card: '#FBF8EF',
+                        gold: '#E3C97C',
+                        goldDark: '#C2A14D',
+                        goldDeep: '#B89042',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+        .display-title { font-family: Georgia, 'Noto Serif TC', 'Times New Roman', serif; }
+        #mobile-nav {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease;
+        }
+        #mobile-nav.open {
+            max-height: 520px;
+        }
+        .nav-link.active {
+            color: #15452F;
+            border-bottom-color: #C2A14D;
+        }
+        th.th-grad {
+            background: linear-gradient(120deg, #15452F 0%, #1F5C3E 100%);
+        }
+        .dept-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 2rem; height: 2rem; border-radius: 9999px; color: #fff;
+            font-size: 0.68rem; font-weight: 800; flex-shrink: 0;
+        }
+        .chip {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            border-radius: 7px; padding: 0.3rem 0.6rem;
+            font-size: 0.76rem; font-weight: 600; line-height: 1.15;
+        }
+        .chip::before {
+            content: "AP"; font-size: 0.58rem; font-weight: 800; opacity: 0.65; letter-spacing: 0.02em;
+        }
+        .chip-sky     { background: #e0f2fe; color: #075985; }
+        .chip-violet  { background: #ede9fe; color: #5b21b6; }
+        .chip-emerald { background: #d1fae5; color: #065f46; }
+        .chip-amber   { background: #fef3c7; color: #92400e; }
+        .chip-indigo  { background: #e0e7ff; color: #3730a3; }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 antialiased min-h-screen relative">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-card/95 backdrop-blur-sm shadow-sm z-40 border-b border-goldDark/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center relative py-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="https://drive.google.com/thumbnail?id=14y7xTZLZqIOGmyDvJZmwi8trL5fXpQQ_&sz=w200" referrerpolicy="no-referrer" alt="Kang Chiao International School, Linkou Campus" class="h-9 w-auto flex-shrink-0">
+                    <div class="leading-tight">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-cream bg-goldDark rounded-full px-2.5 py-0.5 mr-1 align-middle">SY26-27</span>
+                        <span class="font-extrabold text-lg text-primary tracking-wide align-middle">AP Course Information</span>
+                    </div>
+                </a>
+                <div class="lg:hidden absolute right-0 flex items-center">
+                    <button id="mobile-nav-toggle" class="text-primary hover:text-primaryLight" aria-label="Toggle navigation" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center justify-center flex-wrap gap-1 border-t border-goldDark/10 py-2">
+                <a href="index.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Home</a>
+                <a href="about.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">About</a>
+                <a href="brochure.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Brochure</a>
+                <a href="course-map.html" id="nav-course-map" class="nav-link active whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Course Map</a>
+                <a href="introductions.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Introductions</a>
+                <a href="expectations.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Expectations</a>
+                <a href="qualification.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Qualification Procedures</a>
+                <a href="recommendations.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Recommendations</a>
+                <a href="resources.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Resources</a>
+            </div>
+        </div>
+        <div id="mobile-nav" class="lg:hidden bg-card border-t border-goldDark/10">
+            <div class="px-4 py-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">About</a>
+                <a href="brochure.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Brochure</a>
+                <a href="course-map.html" id="nav-course-map-mobile" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium bg-cream">Course Map</a>
+                <a href="introductions.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Introductions</a>
+                <a href="expectations.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Expectations</a>
+                <a href="qualification.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Qualification Procedures</a>
+                <a href="recommendations.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Recommendations</a>
+                <a href="resources.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-28 lg:pt-40"></div>
+
+    <!-- Course Map Section
+         Time-limited content: visible 2026-07-20 through 2027-06-30 (SY26-27 school year).
+         Gated client-side by #course-map-gate-script at the bottom of this page — after the
+         end date, the table is replaced with a short "no longer available" notice.
+         EDIT ME each year: update COURSE_MAP_VISIBLE_FROM / COURSE_MAP_VISIBLE_UNTIL and the
+         course lists below, in both the gate script and the table further down. -->
+    <section class="py-12 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">03</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">SY26-27 AP Course Map</h2>
+                    <p class="italic text-goldDeep text-sm mt-1">Which AP courses open up, by department and grade level</p>
+                </div>
+            </div>
+
+            <div id="course-map-content">
+                <div class="mb-6 inline-flex items-center gap-2 bg-goldDark/10 border border-goldDark/30 rounded-full px-4 py-1.5 text-xs font-semibold text-goldDeep">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Reflects Academic Year 2026&ndash;2027 &middot; on display through June 30, 2027</span>
+                </div>
+
+                <div class="mb-8 flex items-start gap-3 bg-primary/5 border border-primary/15 rounded-xl px-4 py-3 text-sm text-slate-600">
+                    <i class="fa-solid fa-circle-info text-primary mt-0.5"></i>
+                    <span><strong class="text-primary">Grade 9</strong> is a foundation year of Honors-level coursework &mdash; the AP pathway begins in <strong class="text-primary">Grade 10</strong> and expands each year.</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-goldDark/15 shadow-md">
+                    <table class="w-full min-w-[880px] border-collapse text-sm">
+                        <thead>
+                            <tr>
+                                <th class="th-grad sticky left-0 z-20 text-cream text-left px-4 py-3 font-bold text-xs uppercase tracking-wide w-36">Department</th>
+                                <th class="th-grad text-cream px-4 py-3 font-bold text-center w-1/4">Grade 10</th>
+                                <th class="th-grad w-8"></th>
+                                <th class="th-grad text-cream px-4 py-3 font-bold text-center w-1/4">Grade 11</th>
+                                <th class="th-grad w-8"></th>
+                                <th class="th-grad text-cream px-4 py-3 font-bold text-center w-1/4">Grade 12</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- English -->
+                            <tr class="border-b border-goldDark/10 hover:bg-goldDark/10 transition-colors">
+                                <th scope="row" class="sticky left-0 z-10 bg-card px-4 py-4 text-left align-top">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="dept-badge" style="background:#0369a1">EN</span>
+                                        <span class="font-bold text-slate-800">English</span>
+                                    </div>
+                                </th>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-sky">Honors English and AP Seminar</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-sky">Honors English and AP Research</span>
+                                        <span class="chip chip-sky">Language and Composition</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-sky">Literature and Composition</span>
+                                        <span class="chip chip-sky">Language and Composition</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Math -->
+                            <tr class="border-b border-goldDark/10 bg-cream/40 hover:bg-goldDark/10 transition-colors">
+                                <th scope="row" class="sticky left-0 z-10 bg-cream/40 px-4 py-4 text-left align-top">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="dept-badge" style="background:#6d28d9">MA</span>
+                                        <span class="font-bold text-slate-800">Math</span>
+                                    </div>
+                                </th>
+                                <td class="px-3 py-4 align-middle bg-cream/40">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-violet">Pre-Calculus</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-cream/40">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-violet">Calculus AB</span>
+                                        <span class="chip chip-violet">Calculus BC</span>
+                                        <span class="chip chip-violet">Statistics</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-cream/40">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-violet">Calculus AB</span>
+                                        <span class="chip chip-violet">Statistics</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Science -->
+                            <tr class="border-b border-goldDark/10 hover:bg-goldDark/10 transition-colors">
+                                <th scope="row" class="sticky left-0 z-10 bg-card px-4 py-4 text-left align-top">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="dept-badge" style="background:#047857">SC</span>
+                                        <span class="font-bold text-slate-800">Science</span>
+                                    </div>
+                                </th>
+                                <td class="px-3 py-4 align-middle bg-card text-center"><span class="text-slate-300 text-xs italic">No AP offered</span></td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-emerald">Biology (Lab.)</span>
+                                        <span class="chip chip-emerald">Chemistry (Lab.)</span>
+                                        <span class="chip chip-emerald">Physics I (Lab.)</span>
+                                        <span class="chip chip-emerald">Environmental Science</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-emerald">Biology (Lab.)</span>
+                                        <span class="chip chip-emerald">Chemistry (Lab.)</span>
+                                        <span class="chip chip-emerald">Physics II (Lab.)</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Social Studies -->
+                            <tr class="border-b border-goldDark/10 bg-cream/40 hover:bg-goldDark/10 transition-colors">
+                                <th scope="row" class="sticky left-0 z-10 bg-cream/40 px-4 py-4 text-left align-top">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="dept-badge" style="background:#b45309">SS</span>
+                                        <span class="font-bold text-slate-800">Social Studies</span>
+                                    </div>
+                                </th>
+                                <td class="px-3 py-4 align-middle bg-cream/40">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-amber">World History: Modern</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-cream/40">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-amber">US History</span>
+                                        <span class="chip chip-amber">Microeconomics</span>
+                                        <span class="chip chip-amber">US Government and Politics</span>
+                                    </div>
+                                </td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-cream/40">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-amber">Macroeconomics</span>
+                                        <span class="chip chip-amber">Human Geography</span>
+                                        <span class="chip chip-amber">Comparative Government</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Electives -->
+                            <tr class="hover:bg-goldDark/10 transition-colors">
+                                <th scope="row" class="sticky left-0 z-10 bg-card px-4 py-4 text-left align-top">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="dept-badge" style="background:#4338ca">EL</span>
+                                        <span class="font-bold text-slate-800">Electives</span>
+                                    </div>
+                                </th>
+                                <td class="px-3 py-4 align-middle bg-card text-center"><span class="text-slate-300 text-xs italic">No AP offered</span></td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-card text-center"><span class="text-slate-300 text-xs italic">No AP offered</span></td>
+                                <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-indigo">Psychology</span>
+                                        <span class="chip chip-indigo">2D Design</span>
+                                        <span class="chip chip-indigo">Drawing</span>
+                                        <span class="chip chip-indigo">Computer Science A</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-slate-400 mt-6 italic"><i class="fa-solid fa-circle-info mr-1"></i>This map shows AP-level and AP-track offerings only. See the Brochure for the full course catalog, including Honors and standard-level options. Course availability is subject to enrollment and scheduling.</p>
+            </div>
+
+            <!-- Shown instead of the table above once COURSE_MAP_VISIBLE_UNTIL has passed -->
+            <div id="course-map-expired" class="hidden bg-card border border-goldDark/15 rounded-2xl p-10 text-center">
+                <i class="fa-solid fa-clock-rotate-left text-3xl text-goldDeep mb-4"></i>
+                <p class="text-slate-600">The SY26-27 Course Map is no longer on display. Please check back for the next school year's update, or see the <a href="brochure.html" class="text-goldDeep font-bold hover:underline">Brochure</a> for the current course list.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-primary text-cream py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="display-title text-2xl font-bold mb-4 tracking-wide text-gold">SY26-27 AP Courses in Kang Chiao Linkou Campus</h3>
+                <p class="text-cream/70 mb-4 text-sm">A resource from the Curriculum Section, International Program Department — building the foundation for every student's path to academic excellence.</p>
+            </div>
+            <div class="md:text-right">
+                <h4 class="text-lg font-semibold mb-1">Contact AP Coordinator</h4>
+                <p class="text-cream/70 text-sm mb-2">International Program Department</p>
+                <p class="text-cream/70 text-sm"><i class="fa-solid fa-envelope mr-2"></i> siahuang@kcislk.ntpc.edu.tw</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-cream/15 text-center text-cream/50 text-sm">
+            &copy; IPD Curriculum Section. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobile-nav-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+            const expanded = mobileNav.classList.contains('open');
+            mobileToggle.setAttribute('aria-expanded', expanded);
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.remove('open'));
+        });
+    </script>
+
+    <!-- Course Map time-gating: EDIT ME each year alongside the course lists above. -->
+    <script id="course-map-gate-script">
+        (function () {
+            var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
+            var COURSE_MAP_VISIBLE_UNTIL = '2027-06-30';
+
+            var now = new Date();
+            var from = new Date(COURSE_MAP_VISIBLE_FROM + 'T00:00:00');
+            var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
+
+            if (now < from || now > until) {
+                ['nav-course-map', 'nav-course-map-mobile'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.remove();
+                });
+                var content = document.getElementById('course-map-content');
+                var expired = document.getElementById('course-map-expired');
+                if (content) content.classList.add('hidden');
+                if (expired) expired.classList.remove('hidden');
+            }
+        })();
+    </script>
+
+</body>
+</html>

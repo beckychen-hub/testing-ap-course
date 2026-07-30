@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Entrance Exam Lookup — SY26-27</title>
+    <meta name="description" content="Look up your AP Entrance Exam assignment: subject, date, time, and location, or the online test link.">
+    <!-- Tailwind CSS (CDN, handles layout/utility classes automatically) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"
+          integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+        #search-screen.hidden { display: none; }
+        #results-screen { display: none; }
+        #results-screen.visible { display: block; }
+        #loading-area { display: none; }
+        #loading-area.visible { display: block; }
+        #error-area { display: none; }
+        #error-area.visible { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+
+        <!-- Page header -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">🎓 SY26-27 AP Entrance Exam</h1>
+            <p class="text-slate-500 mt-1">Paper and Digital Exam Lookup Portal</p>
+        </div>
+
+        <!-- Search screen -->
+        <div id="search-screen">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <form id="lookup-form" class="space-y-5" autocomplete="off">
+                    <div>
+                        <label for="student-id" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            Student ID <span class="font-normal italic text-slate-400">(Format: LJ12345)</span>
+                        </label>
+                        <input type="text" id="student-id" name="studentId" required
+                               class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 text-slate-800"
+                               placeholder="LJ12345" autocapitalize="characters">
+                    </div>
+                    <div>
+                        <label for="verification-code" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            National ID or ARC Number <span class="font-normal italic text-slate-400">(LAST 5 DIGITS ONLY)</span>
+                        </label>
+                        <input type="text" id="verification-code" name="code" required maxlength="5"
+                               class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 text-slate-800"
+                               placeholder="e.g. A1234" autocapitalize="characters">
+                        <p class="text-xs text-slate-400 mt-1.5">身分證或居留證號末 5 碼（可能含英文字母）。</p>
+                    </div>
+                    <button type="submit" id="lookup-submit"
+                            class="w-full px-6 py-3.5 bg-violet-600 text-white font-bold rounded-xl hover:bg-violet-700 transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i>Login &amp; Search
+                    </button>
+                </form>
+
+                <div id="loading-area" class="mt-6 text-center text-sm text-slate-500">
+                    <i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Searching…
+                </div>
+                <div id="error-area" class="mt-6 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+            </div>
+        </div>
+
+        <!-- Results screen -->
+        <div id="results-screen">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Hello! <span id="result-name"></span></h2>
+                        <p class="text-sm text-slate-500 mt-1.5">Below is your exam schedule. Please check the dates, formats, and details carefully.</p>
+                    </div>
+                    <button id="search-again-btn" type="button" class="flex-shrink-0 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm rounded-lg transition-colors">
+                        Search Again
+                    </button>
+                </div>
+            </div>
+
+            <div id="paper-rules-card" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 mb-6 hidden">
+                <h3 class="font-bold text-emerald-800 mb-3">✍️ Paper Exam Rules:</h3>
+                <ol class="space-y-2.5 text-sm text-emerald-900 list-decimal list-inside">
+                    <li>✍️ <strong>Required Materials:</strong> Students are responsible for bringing their own stationery. Please ensure you have pens (black or blue) and correction tape.</li>
+                    <li>👤 <strong>Attendance Policy:</strong> Participation in the Entrance Exam is mandatory. If an emergency prevents you from attending, please notify IPD in advance. Unexcused absences will be regarded as a waiver of your right to enroll in the respective course, ensuring a fair allocation of teaching resources.</li>
+                    <li>⏰ <strong>Punctuality:</strong> Please be at the venue at least 10 minutes prior to the start of the exam. To maintain the fairness and order of the assessment, entry control will be implemented 10 minutes after the exam begins. We recommend arriving early to avoid any external delays that may affect your opportunity to test.</li>
+                    <li>⚠️ Only unavoidable circumstances may be approved for a make-up arrangement. Please note that a make-up exam will be offered only once, based on the overall scheduling terms determined by IPD. Please value this single opportunity to demonstrate your best performance.</li>
+                    <li>🎨 Students who sign up for AP Drawing, please bring your sketching tools.</li>
+                </ol>
+            </div>
+
+            <div id="digital-rules-card" class="rounded-2xl border border-violet-200 bg-violet-50 p-6 mb-6 hidden">
+                <h3 class="font-bold text-violet-800 mb-3">🌐 Digital Exam Rules:</h3>
+                <ol class="space-y-2.5 text-sm text-violet-900 list-decimal list-inside">
+                    <li>💻 Students MUST submit their response before the deadline.</li>
+                    <li>🎓 Please be advised that this link is accessible to "students only". The system exclusively accepts official school-issued accounts; access via personal email accounts is not permitted. If you are currently logged into a personal account, please switch to your school account before proceeding.</li>
+                </ol>
+            </div>
+
+            <div id="result-list" class="space-y-4"></div>
+        </div>
+
+        <div class="text-center mt-10 text-sm text-slate-400">
+            <p>Questions about your exam assignment? <a href="mailto:siahuang@kcislk.ntpc.edu.tw" class="text-violet-600 hover:underline">siahuang@kcislk.ntpc.edu.tw</a></p>
+            <p class="mt-2"><a href="ap-course-tailwind.html" class="hover:underline"><i class="fa-solid fa-arrow-left mr-1"></i>Back to main site</a></p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (compat build — matches this site's plain-<script>, no-build-step style) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-functions-compat.js"></script>
+    <script>
+        // TODO 部署前請替換成你自己的 Firebase 專案設定
+        // (Firebase Console > 專案設定 > 一般 > 你的應用程式 > SDK 設定與程式碼片段)
+        // 這組設定是公開識別碼，不是密鑰 — 放在前端明碼是安全的，
+        // 真正的安全邊界是 firestore.rules（全拒絕）跟 Cloud Function 本身。
+        const firebaseConfig = {
+            apiKey: "REPLACE_ME",
+            authDomain: "REPLACE_ME.firebaseapp.com",
+            projectId: "REPLACE_ME",
+            storageBucket: "REPLACE_ME.appspot.com",
+            messagingSenderId: "REPLACE_ME",
+            appId: "REPLACE_ME"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        // Region must match the region set in functions/index.js (onCall({ region: "asia-east1" }, ...))
+        const functions = firebase.app().functions("asia-east1");
+        const lookupExamAssignment = functions.httpsCallable("lookupExamAssignment");
+
+        const searchScreen = document.getElementById('search-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const form = document.getElementById('lookup-form');
+        const submitBtn = document.getElementById('lookup-submit');
+        const loadingArea = document.getElementById('loading-area');
+        const errorArea = document.getElementById('error-area');
+        const resultList = document.getElementById('result-list');
+        const resultName = document.getElementById('result-name');
+        const paperRulesCard = document.getElementById('paper-rules-card');
+        const digitalRulesCard = document.getElementById('digital-rules-card');
+        const searchAgainBtn = document.getElementById('search-again-btn');
+
+        const MONTH_ABBR = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+        // "2026/03/18" -> { day, monthAbbr, weekday }
+        function parseYyyyMmDd(str) {
+            if (!str) return null;
+            const parts = String(str).split('/');
+            if (parts.length !== 3) return null;
+            const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+            if (!y || !m || !d) return null;
+            const dateObj = new Date(y, m - 1, d);
+            return { day: d, monthAbbr: MONTH_ABBR[m - 1], weekday: WEEKDAYS[dateObj.getDay()] };
+        }
+
+        // "03/20 09:00" -> { day, monthAbbr, time }
+        function parseMmDdHhMm(str) {
+            if (!str) return null;
+            const [datePart, timePart] = String(str).split(' ');
+            if (!datePart) return null;
+            const [mStr, dStr] = datePart.split('/');
+            const m = parseInt(mStr, 10), d = parseInt(dStr, 10);
+            if (!m || !d) return null;
+            return { day: d, monthAbbr: MONTH_ABBR[m - 1], time: timePart || '' };
+        }
+
+        function dateBadgeHtml(day, monthAbbr, colorClass) {
+            return '<div class="rounded-lg ' + colorClass + ' text-white px-3.5 py-2.5 flex-shrink-0 text-center leading-none">' +
+                '<div class="text-[10px] font-bold uppercase tracking-wide opacity-90">' + monthAbbr + '</div>' +
+                '<div class="text-xl font-extrabold mt-0.5">' + day + '</div>' +
+                '</div>';
+        }
+
+        function examCard(exam) {
+            const isOnline = exam.examType === 'online';
+            const borderColor = isOnline ? 'border-l-violet-400' : 'border-l-emerald-400';
+            const pillClass = isOnline ? 'bg-violet-100 text-violet-700' : 'bg-emerald-100 text-emerald-700';
+            const pillLabel = isOnline ? '💻 Digital Exam' : '📝 Paper Exam';
+
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-sm border border-slate-200 border-l-4 ' + borderColor + ' p-5';
+
+            let bodyHtml = '<div class="flex items-start justify-between gap-3 mb-3">' +
+                '<h3 class="font-bold text-slate-900">' + escapeHtml(exam.subject || '') + '</h3>' +
+                '<span class="flex-shrink-0 px-2.5 py-1 rounded-full text-xs font-bold ' + pillClass + '">' + pillLabel + '</span>' +
+                '</div>';
+
+            if (isOnline) {
+                const parsed = parseMmDdHhMm(exam.examLinkDueDate);
+                bodyHtml += '<div class="flex items-center gap-3 mb-3">';
+                if (parsed) {
+                    bodyHtml += dateBadgeHtml(parsed.day, parsed.monthAbbr, 'bg-violet-500');
+                    bodyHtml += '<div><div class="text-xs text-slate-400 font-semibold uppercase tracking-wide">Deadline</div>' +
+                        '<div class="text-sm text-slate-700 font-medium">' + escapeHtml(parsed.time || '') + '</div></div>';
+                } else {
+                    bodyHtml += '<div class="text-sm text-slate-600"><i class="fa-solid fa-hourglass-half mr-1.5 text-violet-400"></i>Deadline: ' + escapeHtml(exam.examLinkDueDate || 'TBA') + '</div>';
+                }
+                bodyHtml += '</div>';
+                if (exam.examLink) {
+                    bodyHtml += '<a href="' + escapeHtml(exam.examLink) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 w-full justify-center px-4 py-2.5 bg-violet-600 text-white rounded-lg text-sm font-bold hover:bg-violet-700 transition-colors">' +
+                        '<i class="fa-solid fa-file-lines"></i> Go to Test</a>';
+                }
+            } else {
+                const parsed = parseYyyyMmDd(exam.examDate);
+                bodyHtml += '<div class="flex items-center gap-3 mb-3">';
+                if (parsed) {
+                    bodyHtml += dateBadgeHtml(parsed.day, parsed.monthAbbr, 'bg-emerald-500');
+                    bodyHtml += '<div><div class="text-sm text-slate-700 font-semibold">' + parsed.weekday + '</div>' +
+                        '<div class="text-xs text-slate-500">' + escapeHtml(exam.examTime || '') + '</div></div>';
+                } else {
+                    bodyHtml += '<div class="text-sm text-slate-600"><i class="fa-solid fa-clock mr-1.5 text-emerald-400"></i>' + escapeHtml(exam.examDate || 'TBA') + ' ' + escapeHtml(exam.examTime || '') + '</div>';
+                }
+                bodyHtml += '</div>';
+                if (exam.location) {
+                    bodyHtml += '<div class="text-sm text-slate-600"><i class="fa-solid fa-location-dot mr-1.5 text-emerald-400"></i>' + escapeHtml(exam.location) + '</div>';
+                }
+            }
+
+            card.innerHTML = bodyHtml;
+            return card;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            loadingArea.classList.toggle('visible', isLoading);
+        }
+
+        function showError(message) {
+            errorArea.textContent = message;
+            errorArea.classList.add('visible');
+        }
+
+        function clearMessages() {
+            errorArea.classList.remove('visible');
+            errorArea.textContent = '';
+        }
+
+        function showResults(data) {
+            const name = [data.student.chineseName, data.student.englishName].filter(Boolean).join(' ');
+            resultName.textContent = name || '';
+
+            resultList.innerHTML = '';
+            const exams = data.exams || [];
+            const hasPaper = exams.some(function (e) { return e.examType !== 'online'; });
+            const hasDigital = exams.some(function (e) { return e.examType === 'online'; });
+            paperRulesCard.classList.toggle('hidden', !hasPaper);
+            digitalRulesCard.classList.toggle('hidden', !hasDigital);
+
+            if (exams.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'bg-white rounded-xl border border-slate-200 p-5 text-sm text-slate-500 text-center';
+                empty.textContent = '目前查無已報名的考試紀錄。若有疑問請聯繫 AP Coordinator。';
+                resultList.appendChild(empty);
+            } else {
+                exams.forEach(function (exam) {
+                    resultList.appendChild(examCard(exam));
+                });
+            }
+
+            searchScreen.classList.add('hidden');
+            resultsScreen.classList.add('visible');
+        }
+
+        function resetToSearch() {
+            resultsScreen.classList.remove('visible');
+            searchScreen.classList.remove('hidden');
+            clearMessages();
+            form.reset();
+        }
+
+        searchAgainBtn.addEventListener('click', resetToSearch);
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            clearMessages();
+
+            const studentId = document.getElementById('student-id').value.trim();
+            const code = document.getElementById('verification-code').value.trim().toUpperCase();
+
+            if (!studentId || !/^[A-Z0-9]{5}$/.test(code)) {
+                showError('請輸入學號，以及身分證/居留證後 5 碼。');
+                return;
+            }
+
+            setLoading(true);
+            lookupExamAssignment({ studentId: studentId, code: code })
+                .then(function (response) {
+                    setLoading(false);
+                    showResults(response.data);
+                })
+                .catch(function (err) {
+                    setLoading(false);
+                    // 一律顯示通用錯誤訊息，不區分「查無學號」或「驗證碼錯誤」
+                    if (err && err.code === 'functions/resource-exhausted') {
+                        showError('查詢失敗次數過多，請 15 分鐘後再試。');
+                    } else {
+                        showError('查無此學號或驗證碼錯誤，請確認後重新輸入。若持續無法查詢，請聯繫 AP Coordinator。');
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

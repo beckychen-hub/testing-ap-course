@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | SY26-27 AP Course Information</title>
+    <meta name="description" content="Other websites you may find useful — College Board, IPD, College Counseling, and the Textbook & Course Sequence Portal.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"
+          integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#15452F',
+                        primaryLight: '#1F5C3E',
+                        cream: '#F0E9D6',
+                        card: '#FBF8EF',
+                        gold: '#E3C97C',
+                        goldDark: '#C2A14D',
+                        goldDeep: '#B89042',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+        .display-title { font-family: Georgia, 'Noto Serif TC', 'Times New Roman', serif; }
+        #mobile-nav {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease;
+        }
+        #mobile-nav.open {
+            max-height: 520px;
+        }
+        .nav-link.active {
+            color: #15452F;
+            border-bottom-color: #C2A14D;
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 antialiased min-h-screen relative">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-card/95 backdrop-blur-sm shadow-sm z-40 border-b border-goldDark/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center relative py-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="https://drive.google.com/thumbnail?id=14y7xTZLZqIOGmyDvJZmwi8trL5fXpQQ_&sz=w200" referrerpolicy="no-referrer" alt="Kang Chiao International School, Linkou Campus" class="h-9 w-auto flex-shrink-0">
+                    <div class="leading-tight">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-cream bg-goldDark rounded-full px-2.5 py-0.5 mr-1 align-middle">SY26-27</span>
+                        <span class="font-extrabold text-lg text-primary tracking-wide align-middle">AP Course Information</span>
+                    </div>
+                </a>
+                <div class="lg:hidden absolute right-0 flex items-center">
+                    <button id="mobile-nav-toggle" class="text-primary hover:text-primaryLight" aria-label="Toggle navigation" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center justify-center flex-wrap gap-1 border-t border-goldDark/10 py-2">
+                <a href="index.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Home</a>
+                <a href="about.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">About</a>
+                <a href="brochure.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Brochure</a>
+                <a href="course-map.html" id="nav-course-map" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Course Map</a>
+                <a href="introductions.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Introductions</a>
+                <a href="expectations.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Expectations</a>
+                <a href="qualification.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Qualification Procedures</a>
+                <a href="recommendations.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Recommendations</a>
+                <a href="resources.html" class="nav-link active whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Resources</a>
+            </div>
+        </div>
+        <div id="mobile-nav" class="lg:hidden bg-card border-t border-goldDark/10">
+            <div class="px-4 py-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">About</a>
+                <a href="brochure.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Brochure</a>
+                <a href="course-map.html" id="nav-course-map-mobile" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Course Map</a>
+                <a href="introductions.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Introductions</a>
+                <a href="expectations.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Expectations</a>
+                <a href="qualification.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Qualification Procedures</a>
+                <a href="recommendations.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Recommendations</a>
+                <a href="resources.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium bg-cream">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-28 lg:pt-40"></div>
+
+    <!-- Resources Section -->
+    <section class="py-12 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">08</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">Resources</h2>
+                    <p class="italic text-goldDeep text-sm mt-1">Other websites you may find useful</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="https://ap.collegeboard.org/?navId=gh-ap" target="_blank" rel="noopener noreferrer" class="group bg-cream rounded-xl p-8 border border-goldDark/10 shadow-sm hover:shadow-md hover:border-goldDark/30 transition-all flex items-start gap-5">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            College Board
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-goldDark transition-colors"></i>
+                        </h3>
+                        <p class="text-slate-600 text-sm">The official College Board AP Program homepage — course details, exam registration, and student resources.</p>
+                    </div>
+                </a>
+
+                <a href="https://secondaryschool.kcislk.ntpc.edu.tw/" target="_blank" rel="noopener noreferrer" class="group bg-cream rounded-xl p-8 border border-goldDark/10 shadow-sm hover:shadow-md hover:border-goldDark/30 transition-all flex items-start gap-5">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            IPD
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-goldDark transition-colors"></i>
+                        </h3>
+                        <p class="text-slate-600 text-sm">The International Program Department's main site — announcements, staff directory, and department-wide resources.</p>
+                    </div>
+                </a>
+
+                <a href="https://sites.google.com/kcislk.ntpc.edu.tw/collegecounseling/%E9%A6%96%E9%A0%81-home" target="_blank" rel="noopener noreferrer" class="group bg-cream rounded-xl p-8 border border-goldDark/10 shadow-sm hover:shadow-md hover:border-goldDark/30 transition-all flex items-start gap-5">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            College Counseling
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-goldDark transition-colors"></i>
+                        </h3>
+                        <p class="text-slate-600 text-sm">Guidance on the college application process, timelines, and counselor contacts from the IPD College Counseling team.</p>
+                    </div>
+                </a>
+
+                <a href="https://kcislk-textbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="group bg-cream rounded-xl p-8 border border-goldDark/10 shadow-sm hover:shadow-md hover:border-goldDark/30 transition-all flex items-start gap-5">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            Textbook &amp; Course Sequence Portal
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-goldDark transition-colors"></i>
+                        </h3>
+                        <p class="text-slate-600 text-sm">Look up textbooks by grade and subject, browse the full course sequence, and check the summer reading list.</p>
+                    </div>
+                </a>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-6 italic"><i class="fa-solid fa-circle-info mr-1"></i>These are separate websites and open in a new tab.</p>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-primary text-cream py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="display-title text-2xl font-bold mb-4 tracking-wide text-gold">SY26-27 AP Courses in Kang Chiao Linkou Campus</h3>
+                <p class="text-cream/70 mb-4 text-sm">A resource from the Curriculum Section, International Program Department — building the foundation for every student's path to academic excellence.</p>
+            </div>
+            <div class="md:text-right">
+                <h4 class="text-lg font-semibold mb-1">Contact AP Coordinator</h4>
+                <p class="text-cream/70 text-sm mb-2">International Program Department</p>
+                <p class="text-cream/70 text-sm"><i class="fa-solid fa-envelope mr-2"></i> siahuang@kcislk.ntpc.edu.tw</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-cream/15 text-center text-cream/50 text-sm">
+            &copy; IPD Curriculum Section. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobile-nav-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+            const expanded = mobileNav.classList.contains('open');
+            mobileToggle.setAttribute('aria-expanded', expanded);
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.remove('open'));
+        });
+    </script>
+
+    <script id="course-map-gate-script">
+        (function () {
+            var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
+            var COURSE_MAP_VISIBLE_UNTIL = '2027-06-30';
+            var now = new Date();
+            var from = new Date(COURSE_MAP_VISIBLE_FROM + 'T00:00:00');
+            var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
+            if (now < from || now > until) {
+                ['nav-course-map', 'nav-course-map-mobile'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.remove();
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>

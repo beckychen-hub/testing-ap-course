@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expectations | SY26-27 AP Course Information</title>
+    <meta name="description" content="What to expect in each AP course, by department and subject.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"
+          integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#15452F',
+                        primaryLight: '#1F5C3E',
+                        cream: '#F0E9D6',
+                        card: '#FBF8EF',
+                        gold: '#E3C97C',
+                        goldDark: '#C2A14D',
+                        goldDeep: '#B89042',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; }
+        .display-title { font-family: Georgia, 'Noto Serif TC', 'Times New Roman', serif; }
+        #mobile-nav {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease;
+        }
+        #mobile-nav.open {
+            max-height: 520px;
+        }
+        .nav-link.active {
+            color: #15452F;
+            border-bottom-color: #C2A14D;
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 antialiased min-h-screen relative">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-card/95 backdrop-blur-sm shadow-sm z-40 border-b border-goldDark/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center relative py-3">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="https://drive.google.com/thumbnail?id=14y7xTZLZqIOGmyDvJZmwi8trL5fXpQQ_&sz=w200" referrerpolicy="no-referrer" alt="Kang Chiao International School, Linkou Campus" class="h-9 w-auto flex-shrink-0">
+                    <div class="leading-tight">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-cream bg-goldDark rounded-full px-2.5 py-0.5 mr-1 align-middle">SY26-27</span>
+                        <span class="font-extrabold text-lg text-primary tracking-wide align-middle">AP Course Information</span>
+                    </div>
+                </a>
+                <div class="lg:hidden absolute right-0 flex items-center">
+                    <button id="mobile-nav-toggle" class="text-primary hover:text-primaryLight" aria-label="Toggle navigation" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center justify-center flex-wrap gap-1 border-t border-goldDark/10 py-2">
+                <a href="index.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Home</a>
+                <a href="about.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">About</a>
+                <a href="brochure.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Brochure</a>
+                <a href="course-map.html" id="nav-course-map" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Course Map</a>
+                <a href="introductions.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Introductions</a>
+                <a href="expectations.html" class="nav-link active whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Expectations</a>
+                <a href="qualification.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Qualification Procedures</a>
+                <a href="recommendations.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Recommendations</a>
+                <a href="resources.html" class="nav-link whitespace-nowrap text-primary/70 hover:text-primary transition-colors font-semibold text-xs tracking-wide px-3 py-2 border-b-2 border-transparent">Resources</a>
+            </div>
+        </div>
+        <div id="mobile-nav" class="lg:hidden bg-card border-t border-goldDark/10">
+            <div class="px-4 py-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">About</a>
+                <a href="brochure.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Brochure</a>
+                <a href="course-map.html" id="nav-course-map-mobile" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Course Map</a>
+                <a href="introductions.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Introductions</a>
+                <a href="expectations.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium bg-cream">Expectations</a>
+                <a href="qualification.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Qualification Procedures</a>
+                <a href="recommendations.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Recommendations</a>
+                <a href="resources.html" class="block px-3 py-2 rounded-lg text-primary hover:bg-cream font-medium">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-28 lg:pt-40"></div>
+
+    <!-- Expectations Section -->
+    <section class="py-12 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-xl bg-primary text-cream font-bold text-lg flex items-center justify-center flex-shrink-0">05</div>
+                <div>
+                    <h2 class="display-title text-3xl font-bold text-primary">What to Expect in Each AP Course</h2>
+                    <p class="italic text-goldDeep text-sm mt-1">Through slides and brief videos, AP teachers share key insights into course content, expectations, preparation, and academic demands. These resources are designed to help students and families better understand course suitability and readiness.</p>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-primary mb-6">Course Workload by Subject</h3>
+            <p class="text-sm text-slate-500 mb-6">Select a department, then a course, to view its introduction slides.</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6" id="subject-dept-list">
+                <button onclick="selectSubjectDept('english', this)" class="subject-dept-btn bg-card border border-goldDark/10 rounded-xl p-4 text-center hover:border-goldDark/40 transition-colors">
+                    <div class="w-10 h-10 mx-auto bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-lg mb-2">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-xs">English</span>
+                </button>
+                <button onclick="selectSubjectDept('math', this)" class="subject-dept-btn bg-card border border-goldDark/10 rounded-xl p-4 text-center hover:border-goldDark/40 transition-colors">
+                    <div class="w-10 h-10 mx-auto bg-violet-100 text-violet-600 rounded-lg flex items-center justify-center text-lg mb-2">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-xs">Math</span>
+                </button>
+                <button onclick="selectSubjectDept('science', this)" class="subject-dept-btn bg-card border border-goldDark/10 rounded-xl p-4 text-center hover:border-goldDark/40 transition-colors">
+                    <div class="w-10 h-10 mx-auto bg-sky-100 text-sky-600 rounded-lg flex items-center justify-center text-lg mb-2">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-xs">Science</span>
+                </button>
+                <button onclick="selectSubjectDept('social', this)" class="subject-dept-btn bg-card border border-goldDark/10 rounded-xl p-4 text-center hover:border-goldDark/40 transition-colors">
+                    <div class="w-10 h-10 mx-auto bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-lg mb-2">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-xs">Social Studies</span>
+                </button>
+                <button onclick="selectSubjectDept('arts', this)" class="subject-dept-btn bg-card border border-goldDark/10 rounded-xl p-4 text-center hover:border-goldDark/40 transition-colors">
+                    <div class="w-10 h-10 mx-auto bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center text-lg mb-2">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-xs">Arts</span>
+                </button>
+            </div>
+
+            <div id="subject-course-list" class="flex flex-wrap gap-2 mb-6"></div>
+
+            <div class="bg-card rounded-xl border border-goldDark/15 shadow-sm overflow-hidden">
+                <div class="flex items-center justify-between px-5 py-4 border-b border-goldDark/10">
+                    <span id="subject-viewer-label" class="text-sm font-bold text-slate-700">Select a department above, then a course, to view its slides</span>
+                    <a id="subject-viewer-open-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 bg-goldDark text-primary rounded-lg text-xs font-bold hover:bg-goldDeep transition-colors inline-flex items-center gap-1.5 flex-shrink-0">
+                        <i class="fa-solid fa-up-right-from-square"></i> Open in New Window
+                    </a>
+                </div>
+                <div id="subject-viewer" class="hidden relative w-full h-[70vh] bg-cream">
+                    <iframe id="subject-viewer-frame" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen="true"
+                            loading="lazy" referrerpolicy="no-referrer"
+                            sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-primary text-cream py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="display-title text-2xl font-bold mb-4 tracking-wide text-gold">SY26-27 AP Courses in Kang Chiao Linkou Campus</h3>
+                <p class="text-cream/70 mb-4 text-sm">A resource from the Curriculum Section, International Program Department — building the foundation for every student's path to academic excellence.</p>
+            </div>
+            <div class="md:text-right">
+                <h4 class="text-lg font-semibold mb-1">Contact AP Coordinator</h4>
+                <p class="text-cream/70 text-sm mb-2">International Program Department</p>
+                <p class="text-cream/70 text-sm"><i class="fa-solid fa-envelope mr-2"></i> siahuang@kcislk.ntpc.edu.tw</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-cream/15 text-center text-cream/50 text-sm">
+            &copy; IPD Curriculum Section. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const mobileToggle = document.getElementById('mobile-nav-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+            const expanded = mobileNav.classList.contains('open');
+            mobileToggle.setAttribute('aria-expanded', expanded);
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.remove('open'));
+        });
+
+        // Expectations > Course Workload by Subject: department -> course list -> shared viewer.
+        // Each course's url is a "Publish to the web" embed link — autoplay is baked into the
+        // URL's own start/loop/delayms params. EDIT ME to add/remove/rename courses.
+        const SUBJECT_COURSES = {
+            english: [
+                { name: 'G10 AP Seminar & English Honors', url: 'https://docs.google.com/presentation/d/e/2PACX-1vTYhApJjYoFYzPr3GL0n3r4urWoERjkCeFOiSBi6VYXS2cGFc9YMb3C8G1M3ff7vg/embed?start=true&loop=true&delayms=5000' },
+                { name: 'G11 AP English Language and Composition', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQYOOVM-tW1EsOdHq8ehMDOw3LpPPsUc5L3kaDZFt48Ufi0RYLQnp6zHa1IcwagZA/embed?start=true&loop=true&delayms=5000' },
+                { name: 'G11 AP Research & English Honors', url: 'https://docs.google.com/presentation/d/e/2PACX-1vSczdcMawWNmdviqG3Il7Za4KB-PTWAALIPIN_npk7S0RGaAOMR-JFVQe8-4guk2g/embed?start=true&loop=true&delayms=5000' },
+                { name: 'G12 AP English Language and Composition', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQFKeRovxyBQMrxQpSov1keG3XMBLt5_-fqosmjVbnJWWE3CGiL5FgN8cUGySgjQQ/embed?start=true&loop=true&delayms=5000' },
+                { name: 'G12 AP English Literature and Composition', url: 'https://docs.google.com/presentation/d/e/2PACX-1vRSw15yZXRxG7AxOn6Y16rbDbO8whY90HFTOaehMlSyIoqbSMkJu52TBQ0jJMyLdA/embed?start=true&loop=true&delayms=5000' },
+                { name: 'G12 AP Research & English Honors', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQkDcl39Wmiu7Ks_QYX9W0SnRThiwlZD8wQYJ2PLsCmE10BkPE1oSP_E4Q4MWTIeA/embed?start=true&loop=true&delayms=5000' },
+            ],
+            math: [
+                { name: 'G10 AP Precalculus', url: 'https://docs.google.com/presentation/d/e/2PACX-1vRiXUoFQXGV1oSzhVp-oWyX8_qyDGbni8benviTzVtsy_3kBYRyc8l8Fbcz_UKDhg/embed?start=true&loop=true&delayms=10000' },
+                { name: 'G11/G12 AP Calculus AB / G11 AP Calculus BC', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQkFGq4aVMGhXjOTm775PFpQQJdZieQhR8zMtQhU8GvYYwg45InO0UukXdbU1Tmrw/embed?start=true&loop=true&delayms=10000' },
+                { name: 'G11/G12 AP Statistics', url: 'https://docs.google.com/presentation/d/e/2PACX-1vRTAYaxtGk1AgQlGvCEKLyNJSWwemWLtm5NXUWBqEpYpp7imQEifid_ZiQe-DAdYA/embed?start=true&loop=true&delayms=10000' },
+            ],
+            science: [
+                { name: 'G11 AP Environmental Science', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQsIZU2hk_mGMbvN8diFYuWwSHu3v5JALjQv4WhxpnyDRFbs9NpbysOG1RHBtRr4g/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G11 AP Physics 1', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQw86bOzxvyVhluru8794qjYgm9gQmujPNGjkv7bQ1y9-gjfe1MGMmL5TNFo8eEJg/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G11/G12 AP Biology', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQ4mF1CodF39-4mkTViFxKBjl1jG-edr_f6dMq8iKje4NSyX8YCx82-fhivCH1Hhw/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G11/G12 AP Chemistry', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQ-uxKJj-X71DC3T2JeUhvRN-NQsfZZOK4Z_50Tiz1x_ZzP5m1SRCsKlNaBnGemNA/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G12 AP Computer Science A', url: 'https://docs.google.com/presentation/d/e/2PACX-1vS36UMCQVavWDmXxsI6XfMvrdmgQJOXKD45JkaAisY3-OONjAFxYfOYXZIMRAagyQ/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G12 AP Physics 2', url: 'https://docs.google.com/presentation/d/e/2PACX-1vRCxDfKBcA9uwoeBkkkdMuzZTHT3WwQO1-8RELia8jeqR5UVXgb6YgzdUhh_SK7oQ/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G12 AP Psychology', url: 'https://docs.google.com/presentation/d/e/2PACX-1vSgrUPIoVBn06S-oD7lKkzj7kJbrgAYopShMHyvZh7NQLhVcnRik-jqnPlELVJiTQ/embed?start=true&loop=true&delayms=15000' },
+            ],
+            social: [
+                { name: 'G10 AP World History: Modern', url: 'https://docs.google.com/presentation/d/e/2PACX-1vTtezv8NmrjSQbDf0H6mOJyggyLpOIJzXxIH41jaELQRhVdRzNNQMApi0a4Q52tvA/embed?start=true&loop=true&delayms=15000' },
+                { name: 'G11 AP Microeconomics', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQHQYHGmhGP_h6oJnaOrkJJqOJuUqyeMa4JJCv_wAXHlxhipAP6696Tb8Ic62lyDg/embed?start=true&loop=true&delayms=30000' },
+                { name: 'G11 AP United States Government and Politics', url: 'https://docs.google.com/presentation/d/e/2PACX-1vTHx6dhg-s660YnZlx8yJ3LU_kTOdtaIrBlF6cn5owV15MeeNraa6X-q7y0q0kkpg/embed?start=true&loop=true&delayms=30000' },
+                { name: 'G11 AP United States History', url: 'https://docs.google.com/presentation/d/e/2PACX-1vS7N1TER62Naj53STFEkChxvEHpXvKYd00wrqbieXypZsT3xlYPftRwyrMn4Nb4jg/embed?start=true&loop=true&delayms=30000' },
+                { name: 'G12 AP Comparative Government and Politics', url: 'https://docs.google.com/presentation/d/e/2PACX-1vT6Vye1MN2RzBpWSn8vjpBHdE7hZcJtzG_-Zt_kPy-xxykEi-Hp0_rit6hA0kAuuw/embed?start=true&loop=true&delayms=30000' },
+                { name: 'G12 AP Human Geography', url: 'https://docs.google.com/presentation/d/e/2PACX-1vSCJcp3qTO62l0Usm2FotZrZkXlHdgqI0__I_N8Kz2CqdfdzAODEcJ1hKxRn__R_g/embed?start=true&loop=true&delayms=30000' },
+                { name: 'G12 AP Macroeconomics', url: 'https://docs.google.com/presentation/d/e/2PACX-1vTLl7fPf-ctMbJXBl9aVLgNpkFI7c-yrps_12qwj4YzxE5SbheuPTI2r7oqSLw5qg/embed?start=true&loop=true&delayms=30000' },
+            ],
+            arts: [
+                { name: 'G12 AP 2-D Art and Design / G12 AP Drawing', url: 'https://docs.google.com/presentation/d/e/2PACX-1vQNSXWMnw91GhnQ6g8lsffc6pvkpzvT1JzrSvs0YCrkJM0I0jby0mJdXC3SKDAAcA/embed?start=true&loop=true&delayms=10000' },
+            ],
+        };
+
+        function subjectCourseUrls(course) {
+            return { view: course.url, open: course.url };
+        }
+
+        function selectSubjectDept(key, buttonEl) {
+            document.querySelectorAll('.subject-dept-btn').forEach(btn => {
+                btn.classList.remove('border-goldDark', 'bg-goldDark/10');
+                btn.classList.add('border-goldDark/10');
+            });
+            buttonEl.classList.remove('border-goldDark/10');
+            buttonEl.classList.add('border-goldDark', 'bg-goldDark/10');
+
+            const list = document.getElementById('subject-course-list');
+            list.innerHTML = '';
+            SUBJECT_COURSES[key].forEach((course, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'subject-course-btn px-3 py-2 rounded-lg text-xs font-medium border border-slate-300 bg-card text-slate-600 hover:border-primary transition-colors';
+                btn.textContent = course.name;
+                btn.onclick = () => selectSubjectCourse(key, i, btn);
+                list.appendChild(btn);
+            });
+
+            document.getElementById('subject-viewer').classList.add('hidden');
+            document.getElementById('subject-viewer-open-link').classList.add('hidden');
+            document.getElementById('subject-viewer-label').textContent = 'Select a course above to view its slides';
+        }
+
+        function selectSubjectCourse(deptKey, index, buttonEl) {
+            document.querySelectorAll('.subject-course-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-primary', 'bg-primary', 'text-cream');
+                btn.classList.add('border-slate-300', 'bg-card', 'text-slate-600');
+            });
+            buttonEl.classList.remove('border-slate-300', 'bg-card', 'text-slate-600');
+            buttonEl.classList.add('border-primary', 'bg-primary', 'text-cream');
+
+            const course = SUBJECT_COURSES[deptKey][index];
+            const urls = subjectCourseUrls(course);
+
+            document.getElementById('subject-viewer-label').textContent = course.name;
+            const openLink = document.getElementById('subject-viewer-open-link');
+            openLink.href = urls.open;
+            openLink.classList.remove('hidden');
+
+            document.getElementById('subject-viewer-frame').src = urls.view;
+            document.getElementById('subject-viewer').classList.remove('hidden');
+        }
+    </script>
+
+    <script id="course-map-gate-script">
+        (function () {
+            var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
+            var COURSE_MAP_VISIBLE_UNTIL = '2027-06-30';
+            var now = new Date();
+            var from = new Date(COURSE_MAP_VISIBLE_FROM + 'T00:00:00');
+            var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
+            if (now < from || now > until) {
+                ['nav-course-map', 'nav-course-map-mobile'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.remove();
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>
