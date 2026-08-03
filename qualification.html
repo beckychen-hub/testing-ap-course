@@ -148,6 +148,27 @@
         });
     </script>
 
+    <!-- Prevents embedded iframes (Google Slides/Drive) from auto-scrolling the page: when an
+         iframe's internal control receives focus while the iframe isn't fully in view,
+         browsers auto-scroll ancestor pages to reveal it. This restores the scroll position
+         right after that happens. -->
+    <script>
+        (function () {
+            var pendingScrollY = null;
+            window.addEventListener('blur', function () {
+                if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+                    pendingScrollY = window.scrollY;
+                    requestAnimationFrame(function () {
+                        if (pendingScrollY !== null) {
+                            window.scrollTo(window.scrollX, pendingScrollY);
+                            pendingScrollY = null;
+                        }
+                    });
+                }
+            });
+        })();
+    </script>
+
     <script id="course-map-gate-script">
         (function () {
             var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
