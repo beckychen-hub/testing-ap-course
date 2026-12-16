@@ -111,12 +111,7 @@
 
     <div class="pt-28 lg:pt-40"></div>
 
-    <!-- Course Map Section
-         Time-limited content: visible 2026-07-20 through 2027-06-30 (SY26-27 school year).
-         Gated client-side by #course-map-gate-script at the bottom of this page — after the
-         end date, the table is replaced with a short "no longer available" notice.
-         EDIT ME each year: update COURSE_MAP_VISIBLE_FROM / COURSE_MAP_VISIBLE_UNTIL and the
-         course lists below, in both the gate script and the table further down. -->
+    <!-- Course Map Section -->
     <section class="py-12 bg-card">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center gap-4 mb-6">
@@ -128,11 +123,6 @@
             </div>
 
             <div id="course-map-content">
-                <div class="mb-6 inline-flex items-center gap-2 bg-goldDark/10 border border-goldDark/30 rounded-full px-4 py-1.5 text-xs font-semibold text-goldDeep">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                    <span>Reflects Academic Year 2026&ndash;2027 &middot; on display through June 30, 2027</span>
-                </div>
-
                 <div class="mb-8 flex items-start gap-3 bg-primary/5 border border-primary/15 rounded-xl px-4 py-3 text-sm text-slate-600">
                     <i class="fa-solid fa-circle-info text-primary mt-0.5"></i>
                     <div class="space-y-1.5">
@@ -177,6 +167,7 @@
                                 <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
                                 <td class="px-3 py-4 align-middle bg-card">
                                     <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-sky">Research</span>
                                         <span class="chip chip-sky">English Literature and Composition</span>
                                         <span class="chip chip-sky">English Language and Composition</span>
                                     </div>
@@ -280,7 +271,11 @@
                                 </th>
                                 <td class="px-3 py-4 align-middle bg-card text-center"><span class="text-slate-300 text-xs italic">No AP offered</span></td>
                                 <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
-                                <td class="px-3 py-4 align-middle bg-card text-center"><span class="text-slate-300 text-xs italic">No AP offered</span></td>
+                                <td class="px-3 py-4 align-middle bg-card">
+                                    <div class="flex flex-wrap justify-center gap-1.5">
+                                        <span class="chip chip-indigo">2-D Art and Design</span>
+                                    </div>
+                                </td>
                                 <td class="text-center align-middle"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/8 text-primary/50"><i class="fa-solid fa-chevron-right text-[11px]"></i></span></td>
                                 <td class="px-3 py-4 align-middle bg-card">
                                     <div class="flex flex-wrap justify-center gap-1.5">
@@ -295,11 +290,6 @@
                 <p class="text-xs text-slate-400 mt-6 italic"><i class="fa-solid fa-circle-info mr-1"></i>This map shows AP-level and AP-track offerings only. See the Brochure for the full course catalog, including Honors and standard-level options. Course availability is subject to enrollment and scheduling.</p>
             </div>
 
-            <!-- Shown instead of the table above once COURSE_MAP_VISIBLE_UNTIL has passed -->
-            <div id="course-map-expired" class="hidden bg-card border border-goldDark/15 rounded-2xl p-10 text-center">
-                <i class="fa-solid fa-clock-rotate-left text-3xl text-goldDeep mb-4"></i>
-                <p class="text-slate-600">The SY27-28 Course Map is no longer on display. Please check back for the next school year's update, or see the <a href="brochure.html" class="text-goldDeep font-bold hover:underline">Brochure</a> for the current course list.</p>
-            </div>
         </div>
     </section>
 
@@ -332,29 +322,6 @@
         mobileNav.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileNav.classList.remove('open'));
         });
-    </script>
-
-    <!-- Course Map time-gating: EDIT ME each year alongside the course lists above. -->
-    <script id="course-map-gate-script">
-        (function () {
-            var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
-            var COURSE_MAP_VISIBLE_UNTIL = '2027-06-30';
-
-            var now = new Date();
-            var from = new Date(COURSE_MAP_VISIBLE_FROM + 'T00:00:00');
-            var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
-
-            if (now < from || now > until) {
-                ['nav-course-map', 'nav-course-map-mobile'].forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (el) el.remove();
-                });
-                var content = document.getElementById('course-map-content');
-                var expired = document.getElementById('course-map-expired');
-                if (content) content.classList.add('hidden');
-                if (expired) expired.classList.remove('hidden');
-            }
-        })();
     </script>
 
 </body>

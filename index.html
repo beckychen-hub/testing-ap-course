@@ -102,7 +102,7 @@
         <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primaryLight/40 blur-sm"></div>
         <div class="absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-goldDark/10 blur-sm"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-block uppercase tracking-[0.2em] text-xs font-bold text-gold mb-6">2026 &mdash; 2027</span>
+            <span class="inline-block uppercase tracking-[0.2em] text-xs font-bold text-gold mb-6">2027 &mdash; 2028</span>
             <h1 class="display-title text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
                 Explore <span class="gradient-text">AP Courses</span>
             </h1>
@@ -227,27 +227,6 @@
         mobileNav.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileNav.classList.remove('open'));
         });
-    </script>
-
-    <!-- Course Map time-gating: hides the nav link to Course Map once the school year it
-         describes has ended. Runs on every page since the nav is repeated on all of them.
-         EDIT ME each year alongside course-map.html. -->
-    <script id="course-map-gate-script">
-        (function () {
-            var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
-            var COURSE_MAP_VISIBLE_UNTIL = '2027-06-30';
-
-            var now = new Date();
-            var from = new Date(COURSE_MAP_VISIBLE_FROM + 'T00:00:00');
-            var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
-
-            if (now < from || now > until) {
-                ['nav-course-map', 'nav-course-map-mobile', 'home-card-course-map'].forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (el) el.remove();
-                });
-            }
-        })();
     </script>
 
 </body>

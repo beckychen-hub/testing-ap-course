@@ -169,21 +169,5 @@
         })();
     </script>
 
-    <script id="course-map-gate-script">
-        (function () {
-            var COURSE_MAP_VISIBLE_FROM = '2026-07-20';
-            var COURSE_MAP_VISIBLE_UNTIL = '2027-06-30';
-            var now = new Date();
-            var from = new Date(COURSE_MAP_VISIBLE_FROM + 'T00:00:00');
-            var until = new Date(COURSE_MAP_VISIBLE_UNTIL + 'T23:59:59');
-            if (now < from || now > until) {
-                ['nav-course-map', 'nav-course-map-mobile'].forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (el) el.remove();
-                });
-            }
-        })();
-    </script>
-
 </body>
 </html>
