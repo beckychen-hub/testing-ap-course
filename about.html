@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | SY26-27 AP Course Information</title>
-    <meta name="description" content="About the SY26-27 Advanced Placement (AP) program at Kang Chiao International School, Linkou Campus.">
+    <title>About | SY27-28 AP Course Information</title>
+    <meta name="description" content="About the SY27-28 Advanced Placement (AP) program at Kang Chiao International School, Linkou Campus.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"
           integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -51,7 +51,7 @@
                 <a href="index.html" class="flex items-center gap-3">
                     <img src="https://drive.google.com/thumbnail?id=14y7xTZLZqIOGmyDvJZmwi8trL5fXpQQ_&sz=w200" referrerpolicy="no-referrer" alt="Kang Chiao International School, Linkou Campus" class="h-9 w-auto flex-shrink-0">
                     <div class="leading-tight">
-                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-cream bg-goldDark rounded-full px-2.5 py-0.5 mr-1 align-middle">SY26-27</span>
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-cream bg-goldDark rounded-full px-2.5 py-0.5 mr-1 align-middle">SY27-28</span>
                         <span class="font-extrabold text-lg text-primary tracking-wide align-middle">AP Course Information</span>
                     </div>
                 </a>
@@ -101,34 +101,9 @@
                     <p class="italic text-goldDeep text-sm mt-1">Empowering Your AP Journey</p>
                 </div>
             </div>
-            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                <div class="mb-10 lg:mb-0">
-                    <p class="text-slate-600 mb-6 leading-relaxed">
-                        SY26-27 AP Course Information offers a structured and comprehensive overview of Advanced
-                        Placement opportunities. This site presents detailed course descriptions, clearly outlined
-                        qualification procedures, and guidance to support students in identifying AP pathways that
-                        align with their academic strengths and long-term goals. Our aim is to equip students with
-                        the insight needed to make thoughtful, well-informed decisions as they plan their academic
-                        development.
-                    </p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <i class="fa-solid fa-check-circle text-goldDark mt-1 mr-3"></i>
-                            <span class="text-slate-700">Strengthens college applications</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fa-solid fa-check-circle text-goldDark mt-1 mr-3"></i>
-                            <span class="text-slate-700">Builds independent thinking and analytical skills</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fa-solid fa-check-circle text-goldDark mt-1 mr-3"></i>
-                            <span class="text-slate-700">May earn college credit ahead of time</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="relative">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-goldDark/10 rounded-2xl transform rotate-3 scale-105 -z-10"></div>
-                    <img src="https://drive.google.com/thumbnail?id=1A2KspLQ9GrxcV1MhsU7R41_IlE8inUyw&sz=w1000" referrerpolicy="no-referrer" alt="Students studying together" class="rounded-2xl shadow-xl object-cover h-96 w-full">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-goldDark/10 max-w-5xl mx-auto">
+                <div class="relative w-full bg-cream" style="aspect-ratio:960/749; max-height:85vh;">
+                    <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vR3w0uRcvIi-D_EwLqrWQcscA73Zcw7GY7kNtOovuYy6LiufjKts6Udvrl44ppamdZthR1LyNlo8RIr/embed?start=true&loop=true&delayms=5000" title="About the AP Program" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen="true" loading="lazy"></iframe>
                 </div>
             </div>
         </div>
@@ -138,7 +113,7 @@
     <footer class="bg-primary text-cream py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-                <h3 class="display-title text-2xl font-bold mb-4 tracking-wide text-gold">SY26-27 AP Courses in Kang Chiao Linkou Campus</h3>
+                <h3 class="display-title text-2xl font-bold mb-4 tracking-wide text-gold">SY27-28 AP Courses in Kang Chiao Linkou Campus</h3>
                 <p class="text-cream/70 mb-4 text-sm">A resource from the Curriculum Section, International Program Department — building the foundation for every student's path to academic excellence.</p>
             </div>
             <div class="md:text-right">
@@ -163,6 +138,23 @@
         mobileNav.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileNav.classList.remove('open'));
         });
+    </script>
+
+    <script>
+        (function () {
+            var pendingScrollY = null;
+            window.addEventListener('blur', function () {
+                if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+                    pendingScrollY = window.scrollY;
+                    requestAnimationFrame(function () {
+                        if (pendingScrollY !== null) {
+                            window.scrollTo(window.scrollX, pendingScrollY);
+                            pendingScrollY = null;
+                        }
+                    });
+                }
+            });
+        })();
     </script>
 
     <script id="course-map-gate-script">
